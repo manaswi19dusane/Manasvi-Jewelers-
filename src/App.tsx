@@ -10,7 +10,7 @@ import { TrayPage, SharedPage, ComparePage } from './Selections'
 import { ShowroomInfo } from './ShowroomInfo'
 import { picture } from './catalogue'
 import { Welcome, Preferences } from './Welcome'
-import { Visitor, type Customer } from './visitor'
+import { contactServiceEnabled, Visitor, type Customer } from './visitor'
 
 function Story() {
   return (
@@ -46,7 +46,7 @@ export default function App() {
   return (
     <Visitor value={visitor}>
       <Showroom openSettings={() => setPreferences(true)} />
-      {preferences && <Preferences close={() => setPreferences(false)} save={setVisitor} />}
+      {contactServiceEnabled && preferences && <Preferences close={() => setPreferences(false)} save={setVisitor} />}
     </Visitor>
   )
 }

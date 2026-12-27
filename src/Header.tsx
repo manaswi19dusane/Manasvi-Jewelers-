@@ -6,6 +6,7 @@ import { designPath, cover } from './catalogue'
 import { useTray } from './Tray'
 import { Brand, Modal } from './ui'
 import { EnquiryDialog } from './Enquiry'
+import { contactServiceEnabled } from './visitor'
 
 function SearchDialog({ close }: { close: () => void }) {
   const {searchDesigns} = useCatalogue()
@@ -75,7 +76,7 @@ export function Header({ openSettings }: { openSettings: () => void }) {
           <NavLink to="/studio">Design Studio</NavLink>
           <NavLink className="mobile-link" to="/our-story">Our Story</NavLink>
           <NavLink className="mobile-link" to="/showroom">Showroom</NavLink>
-          <button className="mobile-link" onClick={() => { close(); openSettings() }}><Bell size={17}/>Shop updates</button>
+          {contactServiceEnabled && <button className="mobile-link" onClick={() => { close(); openSettings() }}><Bell size={17}/>Shop updates</button>}
           <button className="mobile-enquire button" onClick={() => setPanel('enquire')}>Enquire Now</button>
         </nav>
         <div className="header-actions flex items-center">
@@ -109,7 +110,7 @@ export function Footer({ openSettings }: { openSettings: () => void }) {
             <Link to="/welcome">Connect with us</Link>
             <Link to="/our-story">Our Story</Link>
             <Link to="/tray">My Jewellery Tray</Link>
-            <button onClick={openSettings}>Manage WhatsApp updates</button>
+            {contactServiceEnabled && <button onClick={openSettings}>Manage WhatsApp updates</button>}
           </nav>
         </div>
         <p className="mt-8 border-t border-ivory/20 pt-6 text-xs text-ivory/80">© {new Date().getFullYear()} Manasvi Jewellers{preview ? ' · AI-generated studies for preview only' : ' · Illustrative campaign imagery'}</p>

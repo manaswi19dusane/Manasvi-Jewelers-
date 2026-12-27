@@ -1,0 +1,11 @@
+.private/
+.tmp/
+.env
+.env.*
+*.sqlite*
+*.log
+report.*.json
+*.dmp
+*.mdmp
+supabase/.temp/
+supabase/.branches/

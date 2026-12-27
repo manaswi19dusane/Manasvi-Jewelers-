@@ -10,7 +10,7 @@ let pending: Promise<Catalogue> | undefined
 
 function read(): Promise<Catalogue> {
   if (configured) return import('../services/productService').then(api => api.readCatalogue())
-  if (import.meta.env.DEV) return import('../demo').then(module => module.demo)
+  if (import.meta.env.DEV || import.meta.env.MODE === 'showcase') return import('../demo').then(module => module.demo)
   return Promise.resolve(blank)
 }
 

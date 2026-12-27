@@ -68,6 +68,7 @@ The interface uses **React 19**, **TypeScript**, **Vite**, **Tailwind CSS**, Rea
 | `npm run test:db` | Apply the schema and test access policies in an embedded PostgreSQL database. |
 | `npm run test:api` | Check a configured development Supabase project with read-only requests. |
 | `npm run build` | Type-check the project and build the production frontend in `dist/`. |
+| `npm run build:showcase` | Build the static Vercel showcase. Without Supabase, it displays labelled design studies and hides server-dependent WhatsApp subscriptions. |
 | `npm start` | Serve the built app and contact API with Node.js. |
 
 [GitHub Actions](https://github.com/manaswi19dusane/Manasvi-Jewelers-/actions/workflows/build.yml) runs the app tests and production build on pushes and pull requests.

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { ArrowRight, Bell, Check, LoaderCircle, MessageCircle, Smartphone, UserRound } from 'lucide-react'
 import { consentText, indiaPhone, validateContact } from '../shared/contact.mjs'
 import { Modal } from './ui'
-import { Visitor, type Customer } from './visitor'
+import { contactServiceEnabled, Visitor, type Customer } from './visitor'
 import './welcome.css'
 
 function Lotus() {
@@ -125,7 +125,9 @@ export function Welcome({ onEnter }: { onEnter: (visitor: Customer | null) => vo
           <h1>Welcome to<br />Manasvi Jewellers</h1>
           <div className="welcome-divider"><Lotus /></div>
           <p className="welcome-opening">Grand opening · {shop.opening}</p>
-          <ContactForm welcome finish={visitor => { onEnter(visitor); navigate('/home') }} />
+          {contactServiceEnabled
+            ? <ContactForm welcome finish={visitor => { onEnter(visitor); navigate('/home') }} />
+            : <button className="welcome-continue" onClick={() => navigate('/home')}>Explore the showroom <ArrowRight size={19} /></button>}
         </div>
       </section>
     </main>

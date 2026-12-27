@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": { "node": "24.x" },
   "scripts": {
     "dev": "vite",
     "test:db": "node --liftoff-only --wasm-num-compilation-tasks=1 scripts/postgres-check.mjs",
@@ -12,6 +13,7 @@
     "start": "node --env-file-if-exists=.env.local server/index.mjs",
     "contacts": "node --env-file-if-exists=.env.local server/contacts.mjs",
     "build": "tsc --noEmit && vite build",
+    "build:showcase": "npm run build -- --mode showcase",
     "preview": "vite preview"
   },
   "dependencies": {

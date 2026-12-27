@@ -29,4 +29,12 @@ Without either setting, visitors can select a recipient in WhatsApp or copy thei
 
 ## Hosting
 
+### Vercel showcase
+
+Import this repository as a Vite project with the repository root as the project directory. The included [Vercel configuration](../vercel.json) builds the showcase with `npm run build:showcase` and serves `dist/`. The rewrite lets visitors open shared links such as `/collections/silver/jodve` and `/design/sajiri` directly.
+
+Without Supabase configuration, this build displays the illustrative design studies. It omits the SQLite contact and subscription forms. Visitors can still prepare enquiries and share trays. Configure only verified public business details. Never upload contact databases, local environment files or message credentials.
+
+### Node server
+
 Use `npm start` after building for the existing Node contact-preferences API. Use persistent protected storage outside the public directory, configure CONTACT_DIRECTORY, serve over HTTPS and apply rate limits. A static host needs SPA fallbacks for deep links and cannot run the existing SQLite contact service. The public catalogue reads Supabase directly. Keep development fixtures and reference images out of public uploads.
