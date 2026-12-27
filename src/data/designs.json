@@ -1,0 +1,739 @@
+[
+  {
+    "id": "mayur-haar",
+    "code": "MJ-0101",
+    "name": "Mayur Haar",
+    "category": "Necklaces",
+    "description": "Two peacocks frame a flower with a ruby-red centre. A fringe of tiny gold beads follows the curve of the pendant.",
+    "photos": [
+      "mayur-haar",
+      "mayur-haar-detail"
+    ],
+    "collections": {
+      "gold": [
+        "Necklaces"
+      ],
+      "festival": []
+    }
+  },
+  {
+    "id": "mogra-jhumkas",
+    "code": "MJ-0102",
+    "name": "Mogra Jhumkas",
+    "category": "Earrings",
+    "description": "Flower-shaped studs sit above engraved gold bells. A double fringe of pearls moves gently with each turn of the head.",
+    "photos": [
+      "mogra-jhumkas",
+      "mogra-jhumkas-detail"
+    ],
+    "collections": {
+      "gold": [
+        "Earrings"
+      ],
+      "gifts": [],
+      "new-arrivals": []
+    }
+  },
+  {
+    "id": "pushpa-patlya",
+    "code": "MJ-0103",
+    "name": "Pushpa Patlya",
+    "category": "Bangles",
+    "description": "Raised blossoms and curling leaves run between beaded borders on this pair of broad gold bangles.",
+    "photos": [
+      "pushpa-patlya",
+      "pushpa-patlya-detail"
+    ],
+    "collections": {
+      "gold": [
+        "Bangles"
+      ],
+      "wedding": [
+        "Wedding bangles"
+      ],
+      "maharashtrian": [
+        "Patlya"
+      ]
+    }
+  },
+  {
+    "id": "vati-mangalsutra",
+    "code": "MJ-0104",
+    "name": "Vati Mangalsutra",
+    "category": "Mangalsutras",
+    "description": "Twin fluted gold vatis meet at the centre of two strands of black beads, with small gold accents on either side.",
+    "photos": [
+      "vati-mangalsutra",
+      "vati-mangalsutra-detail"
+    ],
+    "collections": {
+      "wedding": [
+        "Mangalsutra"
+      ],
+      "daily-wear": [],
+      "gold": [
+        "Mangalsutras"
+      ]
+    }
+  },
+  {
+    "id": "kamal-ring",
+    "code": "MJ-0105",
+    "name": "Kamal Ring",
+    "category": "Rings",
+    "description": "Layers of textured gold petals surround an oval ruby-red centre in this bold floral ring.",
+    "photos": [
+      "kamal-ring",
+      "kamal-ring-detail"
+    ],
+    "collections": {
+      "gold": [
+        "Rings"
+      ],
+      "festival": [],
+      "gifts": []
+    }
+  },
+  {
+    "id": "brahmani-nath",
+    "code": "MJ-0106",
+    "name": "Brahmani Nath",
+    "category": "Naths",
+    "description": "A curved arrangement of pearls, red and green stones, and a single pearl drop gives this Maharashtrian nose ring its distinctive silhouette.",
+    "photos": [
+      "brahmani-nath",
+      "brahmani-nath-detail"
+    ],
+    "collections": {
+      "wedding": [
+        "Nath"
+      ],
+      "maharashtrian": [
+        "Traditional Nath"
+      ],
+      "gold": [
+        "Naths"
+      ]
+    }
+  },
+  {
+    "id": "panna-thushi",
+    "code": "MJ-0107",
+    "name": "Panna Thushi",
+    "category": "Necklaces",
+    "description": "Closely strung rows of tiny gold beads meet at an emerald-green centre. A traditional tie lets the choker sit close to the neck.",
+    "photos": [
+      "panna-thushi",
+      "panna-thushi-detail"
+    ],
+    "collections": {
+      "maharashtrian": [
+        "Thushi"
+      ],
+      "gold": [
+        "Necklaces"
+      ],
+      "festival": []
+    }
+  },
+  {
+    "id": "mayur-earrings",
+    "code": "MJ-0108",
+    "name": "Mayur Earrings",
+    "category": "Earrings",
+    "description": "A pair of gold peacocks with ruby-red accents carries three emerald-green drops on each side.",
+    "photos": [
+      "mayur-earrings",
+      "mayur-earrings-detail"
+    ],
+    "collections": {
+      "gold": [
+        "Earrings"
+      ],
+      "festival": []
+    }
+  },
+  {
+    "id": "sona-bangles",
+    "code": "MJ-0109",
+    "name": "Sona Bangles",
+    "category": "Bangles",
+    "description": "Fine leaf engravings catch the light on a stack of slender gold bangles. Wear a few together or mix them with wider patlya.",
+    "photos": [
+      "sona-bangles",
+      "sona-bangles-detail"
+    ],
+    "collections": {
+      "gold": [
+        "Bangles"
+      ],
+      "wedding": [
+        "Wedding bangles"
+      ],
+      "daily-wear": []
+    }
+  },
+  {
+    "id": "tara-mangalsutra",
+    "code": "MJ-0110",
+    "name": "Tara Mangalsutra",
+    "category": "Mangalsutras",
+    "description": "Two strands of black beads lead to a teardrop pendant with a cluster of clear stones and a single gold drop.",
+    "photos": [
+      "tara-mangalsutra",
+      "tara-mangalsutra-detail"
+    ],
+    "collections": {
+      "wedding": [
+        "Mangalsutra"
+      ],
+      "daily-wear": [],
+      "gold": [
+        "Mangalsutras"
+      ]
+    }
+  },
+  {
+    "id": "panna-ring",
+    "code": "MJ-0111",
+    "name": "Panna Ring",
+    "category": "Rings",
+    "description": "A halo of clear stones surrounds an oval emerald-green centre on a delicately engraved band.",
+    "photos": [
+      "panna-ring",
+      "panna-ring-detail"
+    ],
+    "collections": {
+      "gold": [
+        "Rings"
+      ],
+      "wedding": [
+        "Engagement rings"
+      ],
+      "gifts": []
+    }
+  },
+  {
+    "id": "soneri-nath",
+    "code": "MJ-0112",
+    "name": "Soneri Nath",
+    "category": "Naths",
+    "description": "A crescent of textured gold beads curves around a single ruby-red stone in this traditional nose ring.",
+    "photos": [
+      "soneri-nath",
+      "soneri-nath-detail"
+    ],
+    "collections": {
+      "wedding": [
+        "Nath"
+      ],
+      "maharashtrian": [
+        "Traditional Nath"
+      ],
+      "gold": [
+        "Naths"
+      ]
+    }
+  },
+  {
+    "id": "saptapadi",
+    "code": "MJ-0113",
+    "name": "Saptapadi Bands",
+    "category": "Rings",
+    "description": "A braided border runs around two matching gold bands, one finely drawn and one broad.",
+    "photos": [
+      "saptapadi",
+      "saptapadi-detail"
+    ],
+    "collections": {
+      "wedding": [
+        "Couple rings",
+        "Wedding rings"
+      ],
+      "gold": [
+        "Rings"
+      ],
+      "men": [],
+      "gifts": []
+    }
+  },
+  {
+    "id": "sajiri",
+    "code": "MJ-0114",
+    "name": "Sajiri Jodve",
+    "category": "Jodve",
+    "description": "A silver blossom sits above twin bands on each of these traditional toe rings.",
+    "photos": [
+      "sajiri",
+      "sajiri-detail"
+    ],
+    "collections": {
+      "wedding": [
+        "Jodve"
+      ],
+      "silver": [
+        "Jodve"
+      ]
+    }
+  },
+  {
+    "id": "vaibhav",
+    "code": "MJ-0115",
+    "name": "Vaibhav Wedding Set",
+    "category": "Jewellery sets",
+    "description": "A gold necklace and matching earrings echo the same ruby-red floral motif.",
+    "photos": [
+      "vaibhav",
+      "vaibhav-detail"
+    ],
+    "collections": {
+      "wedding": [
+        "Wedding jewellery sets"
+      ],
+      "new-arrivals": [],
+      "gold": [
+        "Jewellery sets"
+      ]
+    }
+  },
+  {
+    "id": "saaj",
+    "code": "MJ-0116",
+    "name": "Kolhapuri Saaj",
+    "category": "Necklaces",
+    "description": "A succession of sculpted leaves leads to a richly worked central pendant.",
+    "photos": [
+      "saaj",
+      "saaj-detail"
+    ],
+    "collections": {
+      "maharashtrian": [
+        "Kolhapuri Saaj"
+      ],
+      "gold": [
+        "Necklaces"
+      ]
+    }
+  },
+  {
+    "id": "mohanmaal",
+    "code": "MJ-0117",
+    "name": "Mohanmaal",
+    "category": "Necklaces",
+    "description": "Three graduated strands of gold beads fall in soft, evenly spaced arcs.",
+    "photos": [
+      "mohanmaal",
+      "mohanmaal-detail"
+    ],
+    "collections": {
+      "maharashtrian": [
+        "Mohanmaal"
+      ],
+      "gold": [
+        "Necklaces"
+      ]
+    }
+  },
+  {
+    "id": "vajratik",
+    "code": "MJ-0118",
+    "name": "Vajratik",
+    "category": "Necklaces",
+    "description": "Linked panels of detailed goldwork form a close-fitting collar edged with tiny drops.",
+    "photos": [
+      "vajratik",
+      "vajratik-detail"
+    ],
+    "collections": {
+      "maharashtrian": [
+        "Vajratik"
+      ],
+      "gold": [
+        "Necklaces"
+      ]
+    }
+  },
+  {
+    "id": "putali",
+    "code": "MJ-0119",
+    "name": "Putali Haar",
+    "category": "Necklaces",
+    "description": "A row of overlapping gold coins brings texture and movement to a classic Maharashtrian silhouette.",
+    "photos": [
+      "putali",
+      "putali-detail"
+    ],
+    "collections": {
+      "maharashtrian": [
+        "Putali Haar"
+      ],
+      "gold": [
+        "Necklaces"
+      ]
+    }
+  },
+  {
+    "id": "mandir",
+    "code": "MJ-0120",
+    "name": "Mandir Pendant",
+    "category": "Pendants",
+    "description": "Peacocks frame a lotus beneath a temple arch, with a delicate fringe along the base.",
+    "photos": [
+      "mandir",
+      "mandir-detail"
+    ],
+    "collections": {
+      "maharashtrian": [
+        "Temple jewellery"
+      ],
+      "gold": [
+        "Pendants"
+      ],
+      "festival": []
+    }
+  },
+  {
+    "id": "veer",
+    "code": "MJ-0121",
+    "name": "Veer Chain",
+    "category": "Chains",
+    "description": "Broad interlocking links form a substantial gold chain with a polished finish.",
+    "photos": [
+      "veer",
+      "veer-detail"
+    ],
+    "collections": {
+      "gold": [
+        "Chains"
+      ],
+      "men": [],
+      "daily-wear": []
+    }
+  },
+  {
+    "id": "kiran",
+    "code": "MJ-0122",
+    "name": "Kiran Bracelet",
+    "category": "Bracelets",
+    "description": "A slender linked bracelet brings a green accent to the wrist.",
+    "photos": [
+      "kiran",
+      "kiran-detail"
+    ],
+    "collections": {
+      "gold": [
+        "Bracelets"
+      ],
+      "daily-wear": [],
+      "gifts": []
+    }
+  },
+  {
+    "id": "prabha",
+    "code": "MJ-0123",
+    "name": "Prabha Pendant",
+    "category": "Pendants",
+    "description": "A small sunburst pendant brings a point of light to a fine gold chain.",
+    "photos": [
+      "prabha",
+      "prabha-detail"
+    ],
+    "collections": {
+      "gold": [
+        "Pendants"
+      ],
+      "new-arrivals": [],
+      "gifts": []
+    }
+  },
+  {
+    "id": "bal",
+    "code": "MJ-0124",
+    "name": "Bal Mani",
+    "category": "Bracelets",
+    "description": "Two small bracelets alternate black and gold beads in a traditional pattern.",
+    "photos": [
+      "bal",
+      "bal-detail"
+    ],
+    "collections": {
+      "gold": [
+        "Bracelets"
+      ],
+      "kids": [],
+      "gifts": []
+    }
+  },
+  {
+    "id": "paul",
+    "code": "MJ-0125",
+    "name": "Paul Payal",
+    "category": "Payal",
+    "description": "Tiny silver bells hang from a pair of intricately worked anklets.",
+    "photos": [
+      "paul",
+      "paul-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Payal"
+      ],
+      "festival": [],
+      "new-arrivals": []
+    }
+  },
+  {
+    "id": "chandra",
+    "code": "MJ-0126",
+    "name": "Chandra Ring",
+    "category": "Rings",
+    "description": "A single pearl rests inside an openwork silver flower.",
+    "photos": [
+      "chandra",
+      "chandra-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Silver rings"
+      ],
+      "daily-wear": [],
+      "gifts": []
+    }
+  },
+  {
+    "id": "rupali",
+    "code": "MJ-0127",
+    "name": "Rupali Chain",
+    "category": "Chains",
+    "description": "Interwoven strands create a supple silver chain with a smooth, bright surface.",
+    "photos": [
+      "rupali",
+      "rupali-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Silver chains"
+      ],
+      "men": [],
+      "daily-wear": []
+    }
+  },
+  {
+    "id": "dhara",
+    "code": "MJ-0128",
+    "name": "Dhara Bangles",
+    "category": "Bangles",
+    "description": "A pair of silver bangles with curling paisley motifs picked out in oxidised relief.",
+    "photos": [
+      "dhara",
+      "dhara-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Silver bangles"
+      ],
+      "festival": []
+    }
+  },
+  {
+    "id": "pari",
+    "code": "MJ-0129",
+    "name": "Pari Anklets",
+    "category": "Baby jewellery",
+    "description": "Miniature bells line two fine silver anklets in the children’s collection.",
+    "photos": [
+      "pari",
+      "pari-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Baby jewellery"
+      ],
+      "kids": [],
+      "gifts": []
+    }
+  },
+  {
+    "id": "diya",
+    "code": "MJ-0130",
+    "name": "Kamal Diya",
+    "category": "Pooja articles",
+    "description": "A footed silver diya with petal-like engraving around the bowl.",
+    "photos": [
+      "diya",
+      "diya-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Pooja articles"
+      ],
+      "festival": [],
+      "gifts": []
+    }
+  },
+  {
+    "id": "neel-ring",
+    "code": "MJ-0131",
+    "name": "Neel Ring",
+    "category": "Rings",
+    "description": "An oval blue centre sits between silver leaves inside a twisted border.",
+    "photos": [
+      "neel-ring",
+      "neel-ring-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Silver rings"
+      ],
+      "gifts": []
+    }
+  },
+  {
+    "id": "pushpa-jodve",
+    "code": "MJ-0132",
+    "name": "Pushpa Jodve",
+    "category": "Jodve",
+    "description": "Two open silver bands meet beneath a lotus with a deep red centre on each toe ring.",
+    "photos": [
+      "pushpa-jodve",
+      "pushpa-jodve-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Jodve"
+      ],
+      "wedding": [
+        "Jodve"
+      ]
+    }
+  },
+  {
+    "id": "leela-ring",
+    "code": "MJ-0133",
+    "name": "Leela Ring",
+    "category": "Rings",
+    "description": "Slender silver stems cross between three clear leaf-shaped accents.",
+    "photos": [
+      "leela-ring",
+      "leela-ring-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Silver rings"
+      ],
+      "daily-wear": [],
+      "gifts": []
+    }
+  },
+  {
+    "id": "maya-jodve",
+    "code": "MJ-0134",
+    "name": "Maya Jodve",
+    "category": "Jodve",
+    "description": "Raised silver beads frame a twisted band on this pair of open toe rings.",
+    "photos": [
+      "maya-jodve",
+      "maya-jodve-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Jodve"
+      ],
+      "wedding": [
+        "Jodve"
+      ]
+    }
+  },
+  {
+    "id": "tara-nath",
+    "code": "MJ-0135",
+    "name": "Tara Nath",
+    "category": "Naths",
+    "description": "A curve of white pearls and pink accents frames a green centre on a fine silver hook.",
+    "photos": [
+      "tara-nath",
+      "tara-nath-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Silver naths"
+      ],
+      "wedding": [
+        "Nath"
+      ],
+      "maharashtrian": [
+        "Traditional Nath"
+      ]
+    }
+  },
+  {
+    "id": "mallika-haar",
+    "code": "MJ-0136",
+    "name": "Mallika Haar",
+    "category": "Necklaces",
+    "description": "Floral silver links lead to a lotus pendant with a fringe of small bells.",
+    "photos": [
+      "mallika-haar",
+      "mallika-haar-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Silver necklaces"
+      ],
+      "festival": []
+    }
+  },
+  {
+    "id": "moti-jhumkas",
+    "code": "MJ-0137",
+    "name": "Moti Jhumkas",
+    "category": "Earrings",
+    "description": "Pearl drops line two engraved silver domes suspended from floral studs.",
+    "photos": [
+      "moti-jhumkas",
+      "moti-jhumkas-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Silver earrings"
+      ],
+      "festival": [],
+      "gifts": []
+    }
+  },
+  {
+    "id": "surya-locket",
+    "code": "MJ-0138",
+    "name": "Surya Pendant",
+    "category": "Pendants",
+    "description": "A ring of silver rays surrounds a dark red centre on a fine chain.",
+    "photos": [
+      "surya-locket",
+      "surya-locket-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Silver pendants"
+      ],
+      "gifts": []
+    }
+  },
+  {
+    "id": "swara-bracelet",
+    "code": "MJ-0139",
+    "name": "Swara Bracelet",
+    "category": "Bracelets",
+    "description": "Seven paisley charms hang from a delicate oval-link silver bracelet.",
+    "photos": [
+      "swara-bracelet",
+      "swara-bracelet-detail"
+    ],
+    "collections": {
+      "silver": [
+        "Silver bracelets"
+      ],
+      "daily-wear": [],
+      "gifts": []
+    }
+  }
+]

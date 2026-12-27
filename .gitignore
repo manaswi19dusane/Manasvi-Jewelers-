@@ -1,0 +1,16 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.local
+*.log
+report.*.json
+hs_err_pid*.mdmp
+*.dmp
+supabase/.temp/
+supabase/.branches/
+.tmp
+.private/
+*.sqlite*
+.DS_Store

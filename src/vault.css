@@ -1,0 +1,132 @@
+/* Manasvi Jewellery Vault */
+:root{--night:#031914;--cream:#fff7e8;--champagne:#eac88c;--mast:clamp(84px,6.7vw,110px)}
+.vault-header,.vault-footer{background:var(--night);color:var(--cream)}
+.vault-header{height:var(--mast);box-shadow:0 1px 0 #c9a45d42}
+.vault-header .shell{width:min(89%,1720px)}
+.vault-brand{display:flex;gap:14px;align-items:center;perspective:360px}
+.vault-brand img{width:clamp(44px,3.6vw,65px)}
+.vault-brand span{font:500 clamp(21px,1.7vw,34px)/1.18 var(--font-display);text-transform:uppercase;letter-spacing:.16em;color:var(--champagne)}
+.vault-brand small{display:block;font:500 .48em/1.6 var(--font-sans);letter-spacing:.39em;text-align:center;padding-top:3px}
+.vault-footer nav{max-width:730px}
+.marathi{color:#e7cd9e;font-family:"Noto Sans Devanagari",sans-serif;margin-top:15px}
+.vault-header .primary-nav{font-weight:400}
+.vault-header .primary-nav a:hover,.vault-header .primary-nav .active,.vault-header .icon-button:hover{color:var(--champagne)}
+.vault-header .primary-nav .active::after{height:1px;bottom:4px}
+.vault-header .dropdown{background:#08261f;border:1px solid #eac88c44}
+.vault-header .dropdown a:hover{background:#ffffff10}
+.vault-header .button{border:1px solid #d3b477a8;border-radius:2px;background:transparent;font-size:14px;letter-spacing:.04em;padding:10px 23px;color:var(--champagne)}
+.vault-header .button:hover,.vault-header .count{background:var(--champagne);color:var(--night)}
+.vault-header .header-actions{gap:clamp(5px,1vw,20px)}
+.vault-header .header-actions svg{stroke-width:1.45}
+.mobile-link{display:none}
+.vault{min-height:max(620px,calc(100svh - var(--mast)));display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 20% 45%,#06362a,#021510 55%,#010e0b);color:var(--cream);--inset:clamp(60px,8vw,220px)}
+.vault-stage,.camera,.scene-plane,.scene,.vault-stage::after{position:absolute;inset:0}
+.vault-stage{z-index:-1;overflow:hidden}
+.camera{perspective:1400px}
+.scene-plane{transform-style:preserve-3d}
+.vault-stage::after{content:"";background:linear-gradient(90deg,#01221b7a,#03281e65 27%,transparent 57%),linear-gradient(0deg,#000d0a9c,transparent 13%)}
+.scene{opacity:1;transition:opacity 1s ease}
+.scene[aria-hidden=true]{opacity:0}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:75% center}
+.scene.art-vault{top:2.5%;left:auto;width:min(104%,calc((100svh - var(--mast)) * 1.82));min-width:82%;right:-1%}
+.art-vault img{object-fit:fill;mask-image:linear-gradient(90deg,transparent,#000 30%,#000 97%,transparent),linear-gradient(0deg,#000 96%,transparent);mask-composite:intersect}
+.scene:not(.art-vault){mask-image:linear-gradient(90deg,transparent 4%,#000 63%)}
+.vault-light{position:absolute;top:5%;width:52%;height:85%;right:1%;background:radial-gradient(ellipse at 55% 36%,#fac66614,transparent 60%);pointer-events:none}
+.vault-light i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff5c4;box-shadow:0 0 6px 1px #ffcd67;animation:mote 8s infinite ease-in-out}
+@keyframes mote{0%,100%{opacity:0;transform:translate(0,18px)}40%{opacity:.7}85%{opacity:0;transform:translate(22px,-48px)}}
+.vault-caption{margin:auto 0 auto var(--inset);width:45%;padding:70px 0 114px}
+.vault-date{display:flex;gap:19px;align-items:center;font:500 clamp(10px,.82vw,15px)/1.4 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--champagne);width:fit-content}
+.vault-date span{height:1px;background:linear-gradient(90deg,#c9a45d42,#e6be71);width:clamp(27px,3.8vw,80px);position:relative}
+.vault-date span::after{content:"";position:absolute;width:6px;height:6px;right:0;top:-2.5px;transform:rotate(45deg);background:#ebc782}
+.scene-title h1{font-size:clamp(60px,min(5.68vw,10.7svh),130px);font-weight:430;letter-spacing:-.039em;line-height:1.12;margin:.32em 0}
+.scene-title em,.wedding-story em{font-weight:420;display:block;color:var(--champagne)}
+.scene-title p,.wedding-story>p:not(.vault-date){font-size:clamp(16px,1.21vw,23px);color:#efece0d9;max-width:25em;font-weight:350;line-height:1.65;text-wrap:pretty}
+.vault-cta{display:inline-flex;align-items:center;justify-content:center;gap:28px;border-radius:2px;padding:17px 28px;color:#082920;background:linear-gradient(110deg,#f2d69c,#d2a960);font-weight:600;font-size:clamp(14px,1.03vw,19px);margin-top:clamp(25px,2.4vw,46px);box-shadow:0 4px 25px #02151136}
+.vault-cta svg,.vault-look svg{transition:transform .4s}
+.vault-cta:hover svg{transform:translateX(5px)}
+.vault-cta:hover{transform:translateY(-2px);background:#f3d9a4}
+.vault-rail{position:absolute;left:var(--inset);right:var(--inset);bottom:clamp(28px,5.2svh,62px);display:flex;align-items:center;justify-content:space-between;color:var(--cream)}
+.vault-controls,.scroll-hint,.vault-look{display:flex;gap:12px;align-items:center}
+.vault-controls button{width:44px;height:44px;border:1px solid #e5c88675;color:#f5dfb5;border-radius:50%;display:grid;place-items:center}
+.vault-controls button:last-child{border-color:transparent;width:30px}
+.vault-controls button:hover{background:#ffde9a24}
+.vault-controls span{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.vault-controls span:first-of-type{margin-left:14px;color:var(--champagne)}
+.scene-progress{height:1px;width:clamp(55px,6vw,116px);background:#ffffff38}
+.scene-progress i{display:block;height:100%;width:33.333%;background:#f7cc79;transition:transform .65s}
+.scroll-hint{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#fff5dfc9;flex-direction:column;gap:8px}
+.vault-look{text-shadow:0 2px 5px black;font-weight:450;font-size:14px;padding:10px 0}
+.vault-look svg,.scroll-hint svg{color:var(--champagne)}
+@keyframes draw-veil{from{opacity:.18;transform:translateY(12px);clip-path:inset(0 0 40%)}to{opacity:1;transform:none;clip-path:inset(-20% -8% -30% -8%)}}
+@keyframes aperture{from{opacity:.3;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-motion=static]) .scene-title>*{animation:draw-veil 1.05s cubic-bezier(.2,.75,.25,1) both}
+html:not([data-motion=static]) .scene-title p{animation-delay:.12s}
+html:not([data-motion=static]) .scene[aria-hidden=false] img{animation:aperture 2.35s cubic-bezier(.16,.66,.18,1) both}
+}
+.journey .categories{padding-block:clamp(54px,6vw,124px)}
+.journey .category-grid .photo-frame{border-radius:49% 49% 4px 4px;aspect-ratio:.82}
+.journey .section-title{margin-bottom:clamp(30px,3.7vw,70px)}
+.bridal-edit{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9%;padding:clamp(60px,6vw,124px) 8%;background:radial-gradient(ellipse at 30% 60%,#10483a,#021d18 70%);color:var(--cream)}
+.wedding-images{position:relative;margin:0 10% 7% 0}
+.wedding-arch{overflow:hidden;border-radius:50% 50% 1px 1px / 42% 42% 1px 1px;aspect-ratio:.86;outline:1px solid #dfb76899;outline-offset:9px}
+.wedding-arch div,.wedding-arch img{width:100%;height:100%;object-fit:cover}
+.wedding-arch [data-depth],.metals [data-depth]{scale:1.1}
+.wedding-inset{position:absolute;width:43%;right:-17%;bottom:-6%;border:5px solid #082a20;outline:1px solid #c9a45dbd;box-shadow:0 15px 45px #0006}
+.wedding-story h2{font-size:clamp(45px,4.9vw,98px);line-height:1.06;margin:.4em 0;letter-spacing:-.04em}
+.wedding-links{display:flex;flex-wrap:wrap;gap:0 19px;margin-top:18px;max-width:540px}
+.wedding-links button{padding:9px 0 5px;font-size:14px;border-bottom:1px solid #c9a45d55}
+.wedding-links button:hover,.wedding-links button[aria-pressed=true]{border-color:var(--champagne);color:var(--champagne)}
+.metals h2{z-index:1}
+@media(min-width:761px) and (max-aspect-ratio:3/2){
+.scene.art-vault{width:106%;max-height:69vw;margin:auto}
+.art-vault img{mask-image:linear-gradient(90deg,transparent,#000 32%,#000 97%,transparent),linear-gradient(0deg,transparent,#000 9% 96%,transparent)}
+}
+@media(max-width:1000px){
+:root{--mast:76px}
+.vault{--inset:5vw}
+.vault-header .primary-nav.is-open{background:#05251f;padding:18px 5% 32px;max-height:78svh;overflow:auto}
+.mobile-link{display:flex;align-items:center;gap:10px;padding-block:10px}
+.vault-header .shell{width:92%}
+.scene-title h1{font-size:5.9vw}
+.bridal-edit{padding-inline:5%;gap:6%}
+}
+@media(max-width:760px){
+:root{--mast:68px}
+.vault-brand{gap:8px}
+.vault-brand img{width:36px}
+.vault-brand span{font-size:18px}
+.vault-header .header-actions{gap:0}
+.vault{min-height:calc(100svh - var(--mast));justify-content:center;background:linear-gradient(#010e0b,#022019)}
+.vault-stage{position:relative;height:clamp(290px,min(99vw,49svh),575px);width:100%;margin:8px auto 0}
+.vault-stage::after{background:linear-gradient(0deg,#021913,transparent 14%)}
+.scene.art-vault{inset:0;width:100%}
+.scene.art-vault img{object-fit:contain;object-position:50% 50%;mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent);mask-composite:add}
+.scene:not(.art-vault){mask-image:none}
+.scene:not(.art-vault) img{object-position:87% center}
+.vault-light{width:95%}
+.vault-caption{margin:auto;padding:14px 0 10px;width:94%;text-align:center}
+.vault-date{font-size:10px;gap:11px;letter-spacing:.14em}
+.vault-caption .vault-date{margin:auto}
+.vault-caption .vault-date span{display:none}
+.scene-title h1{font-size:clamp(39px,min(11vw,5.65svh),62px);line-height:1.07;margin:.25em 0}
+.scene-title p{margin:auto;font-size:14px;max-width:24em;line-height:1.48;text-wrap:balance}
+.vault-cta{margin-top:18px;padding:13px 22px}
+.vault-rail{position:static;margin:10px 5% 20px}
+.scroll-hint{display:none}
+.vault-controls{gap:7px}
+.vault-controls button{width:36px;height:36px}
+.vault-controls span:first-of-type{margin-left:3px}
+.vault-controls span{font-size:11px}
+.scene-progress{width:35px}
+.vault-look{font-size:12px;gap:6px}
+.wedding-links{gap:2px 14px}
+.wedding-links button{font-size:13px}
+.bridal-edit{grid-template-columns:1fr;gap:27px;padding:52px 7%}
+.wedding-images{width:80%;max-width:450px;margin:0 12% 7% 3%}
+.wedding-story em{display:inline}
+.wedding-story h2{font-size:clamp(32px,8.9vw,52px)}
+.journey .section-title{text-align:center}
+}
+@media(max-width:355px){.scene-progress,.vault-controls span{display:none}}
+html[data-motion=static] *,html[data-motion=static] *::before,html[data-motion=static] *::after{animation:none!important;transition:none!important}

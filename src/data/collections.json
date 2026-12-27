@@ -1,0 +1,114 @@
+{
+  "ranges": [
+    {
+      "slug": "wedding",
+      "name": "Wedding Collection",
+      "filters": [
+        "Mangalsutra",
+        "Wedding rings",
+        "Engagement rings",
+        "Couple rings",
+        "Jodve",
+        "Nath",
+        "Wedding bangles",
+        "Wedding jewellery sets"
+      ]
+    },
+    {
+      "slug": "maharashtrian",
+      "name": "Traditional Maharashtrian Collection",
+      "filters": [
+        "Thushi",
+        "Kolhapuri Saaj",
+        "Mohanmaal",
+        "Vajratik",
+        "Putali Haar",
+        "Temple jewellery",
+        "Patlya",
+        "Traditional Nath"
+      ]
+    },
+    {
+      "slug": "gold",
+      "name": "Gold Collection",
+      "filters": [
+        "Necklaces",
+        "Chains",
+        "Earrings",
+        "Bangles",
+        "Rings",
+        "Bracelets",
+        "Pendants",
+        "Naths",
+        "Mangalsutras",
+        "Jewellery sets"
+      ]
+    },
+    {
+      "slug": "silver",
+      "name": "Silver Collection",
+      "filters": [
+        "Silver rings",
+        "Jodve",
+        "Payal",
+        "Silver necklaces",
+        "Silver earrings",
+        "Silver naths",
+        "Silver pendants",
+        "Silver bracelets",
+        "Silver chains",
+        "Silver bangles",
+        "Baby jewellery",
+        "Pooja articles"
+      ]
+    },
+    {
+      "slug": "men",
+      "name": "Men’s Collection",
+      "filters": []
+    },
+    {
+      "slug": "kids",
+      "name": "Kids Collection",
+      "filters": []
+    },
+    {
+      "slug": "daily-wear",
+      "name": "Daily Wear Collection",
+      "filters": []
+    },
+    {
+      "slug": "festival",
+      "name": "Festival Collection",
+      "filters": []
+    },
+    {
+      "slug": "gifts",
+      "name": "Gift Collection",
+      "filters": []
+    },
+    {
+      "slug": "new-arrivals",
+      "name": "New Arrivals",
+      "filters": []
+    }
+  ],
+  "highlights": [
+    "Necklaces",
+    "Earrings",
+    "Bangles",
+    "Mangalsutras",
+    "Rings",
+    "Naths"
+  ],
+  "studioCategories": [
+    "Thushi",
+    "Kolhapuri Saaj",
+    "Mohanmaal",
+    "Vajratik",
+    "Putali Haar",
+    "Patlya",
+    "Wedding jewellery sets",
+    "Other"
+  ]
+}
