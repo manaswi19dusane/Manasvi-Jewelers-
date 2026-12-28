@@ -70,7 +70,6 @@ function MetalShowcases() {
 
 export default function Home() {
   const {highlights,designs,inCollection,selectDesigns,preview,images,ranges} = useCatalogue()
-  const shopPhotos = inCollection('shop')
   const traditional = preview ? selectDesigns(['panna-thushi','saaj','mohanmaal','vajratik']) :
     inCollection('maharashtrian').sort((a,b)=>Number(b.featured)-Number(a.featured)).slice(0,4)
   const root = useRef<HTMLDivElement>(null)
@@ -98,18 +97,6 @@ export default function Home() {
           </div>
           <h3>{name}</h3>
         </Link>)}
-      </div>
-    </section>}
-    {!!shopPhotos.length && <section className="featured" data-chapter="">
-      <div className="shell text-center">
-        <SectionTitle>From Our Shop</SectionTitle>
-        <nav className="metal-shortcuts justify-center" aria-label="Shop photo categories">
-          {ranges.find(range => range.slug === 'shop')?.filters.map(category =>
-            <Link key={category} to={'/collections/shop/' + slugify(category)}>{category}</Link>
-          )}
-        </nav>
-        <DesignGrid items={shopPhotos.slice(0,4)} />
-        <Link className="button outline-button mt-9" to="/collections/shop">View all shop designs <ArrowRight size={17}/></Link>
       </div>
     </section>}
     {!!designs.filter(item=>item.featured).length && <section className="shell subpage" data-chapter="">

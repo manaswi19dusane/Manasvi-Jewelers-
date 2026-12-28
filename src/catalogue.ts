@@ -11,6 +11,7 @@ export type Design = {
   photos: string[]
   alt?: string[]
   preview?: boolean
+  retouched?: boolean
   featured?: boolean
   collections: Partial<Record<string, string[]>>
 }
@@ -18,7 +19,7 @@ export type Range = { slug:string, name:string, filters:string[], cover?:string 
 export type Shop = { opening:string, address:string, hours:string, mapUrl:string, whatsapp?:string, phone?:string, logo?:string, name?: string, marathi?:string }
 export const picture = (id: string) => /^(https?:|\/)/.test(id) ? id : '/images/' + id + '.webp'
 export const cover = (item: Design) => picture(item.photos[0])
-export const isShopPhoto = (item: Design) => !!item.preview && !!item.collections.shop
+export const isShopPhoto = (item: Design) => item.retouched === true
 export const designMetal = (item: Design) => isShopPhoto(item) ? item.metal + ' tone' : item.metal
 export function previewNote(items: Design[]) {
   const photos = items.some(isShopPhoto)
@@ -52,7 +53,9 @@ export function prioritiseSilver(items: Design[]) {
   const rings: Design[] = [], jodve: Design[] = [], rest: Design[] = []
   for (const item of items) {
     const tags = item.collections.silver
-    if (tags?.includes('Silver rings')) rings.push(item)
+    // Keep appended shop photos behind the original silver display, including new Jodve.
+    if (isShopPhoto(item)) rest.push(item)
+    else if (tags?.includes('Silver rings')) rings.push(item)
     else if (tags?.includes('Jodve')) jodve.push(item)
     else rest.push(item)
   }

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { designMetal, isShopPhoto, previewNote } from '../src/catalogue.ts'
+import originals from '../src/data/designs.json' with { type: 'json' }
 import { categories, collectionPath, designs, designPath, findDesign, inCollection, picture, ranges, searchDesigns, selectDesigns } from '../src/demo.ts'
 
 test('designs have unique URL-safe IDs and a local image', () => {
@@ -22,14 +23,14 @@ test('designs have unique URL-safe IDs and a local image', () => {
 })
 
 test('shop photos are grouped by category and metal without replacing the original designs', () => {
-  const shop = inCollection('shop')
+  const shop = designs.filter(isShopPhoto)
   assert.equal(shop.length, 19)
   assert.equal(new Set(shop.map(item => item.photos[0])).size, shop.length)
   assert.equal(designs.filter(d => !isShopPhoto(d)).length,39)
   assert.ok(!shop.some(d => d.code === 'MJ-P013'))
   const counts = { Bracelets: 9, Rings: 1, Jodve: 2, Bangles: 1, Chains: 3, Earrings: 1, 'Pooja articles': 2 }
   for (const [category, count] of Object.entries(counts)) {
-    const photos = inCollection('shop',category)
+    const photos = shop.filter(d=>d.category===category)
     assert.equal(photos.length,count,category)
     for (const item of photos) {
       assert.equal(item.category,category)
@@ -43,9 +44,26 @@ test('shop photos are grouped by category and metal without replacing the origin
       assert.match(item.photos[0],/^shop\//)
     }
   }
-  assert.ok(inCollection('shop','Jodve').every(d=>inCollection('wedding','Jodve').includes(d)))
+  assert.ok(shop.filter(d=>d.category==='Jodve').every(d=>inCollection('wedding','Jodve').includes(d)))
   assert.match(previewNote(shop),/retouched shop photos/)
   assert.match(previewNote(designs),/shop photos and design studies/)
+})
+
+test('original designs and category covers stay first with no separate shop collection', () => {
+  assert.ok(!ranges.some(range => range.slug === 'shop'))
+  assert.deepEqual(inCollection('shop'), [])
+  assert.deepEqual(designs.slice(0, originals.length).map(d=>[d.id,d.photos]), originals.map(d=>[d.id,d.photos]))
+  for (const category of categories) {
+    const first = designs.find(d => d.category === category)
+    assert.equal(first.photos[0], originals.find(d => d.category === category).photos[0])
+  }
+  for (const range of ranges) {
+    for (const tag of [undefined, ...range.filters]) {
+      const items = inCollection(range.slug,tag)
+      const existing = items.filter(item => !isShopPhoto(item))
+      assert.deepEqual(items.slice(0, existing.length), existing)
+    }
+  }
 })
 
 test('every design is addressable and searchable by its unique shop code', () => {

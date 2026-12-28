@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { useStaticView } from './performance'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowRight, MessageCircle, PencilRuler, ZoomIn, ZoomOut } from 'lucide-react'
-import { Link, NavLink, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, NavLink, useNavigate, useParams } from 'react-router-dom'
 import { classifyMetal, cover, designMetal, designPath, isShopPhoto, metalNames, picture, previewNote, prioritiseSilver, slugify, type Design, type Metal } from './catalogue'
 import { CompareButton, SaveButton, Share } from './Tray'
 import { EnquiryDialog } from './Enquiry'
@@ -76,6 +76,11 @@ export function Collections() {
   const range = ranges.find(r => r.slug === slug)
   const category = categories.find(name => slugify(name) === slug)
   const tag = range?.filters.find(name => slugify(name) === filter)
+  if (slug === 'shop' && !range) {
+    const destination = filter && categories.some(name => slugify(name) === filter)
+      ? '/collections/' + filter : '/collections'
+    return <Navigate to={destination} replace />
+  }
   if ((slug && !range && !category) || (filter && !tag)) return <Missing />
   const matching = range ? inCollection(range.slug, tag) : designs.filter(d => !category || d.category === category)
   const results = new Set(searchDesigns(query))

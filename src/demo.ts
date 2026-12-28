@@ -10,8 +10,8 @@ const photos: Design[] = shopPhotos.map(d => ({
   metal: d.collections.silver ? 'Silver' : 'Gold',
   photos: ['shop/' + d.id],
   alt: [d.description],
-  collections: { ...d.collections, shop: [d.category] },
+  retouched: true,
 }))
 const studies = records.map(d => ({...d,preview:true,metal:d.collections.silver ? 'Silver' : 'Gold'}))
-export const demo = catalogue([...photos, ...studies],config.ranges,shop,{...config,preview:true})
+export const demo = catalogue([...studies, ...photos],config.ranges,shop,{...config,preview:true})
 export const { designs, categories, ranges, findDesign, inCollection, searchDesigns, selectDesigns } = demo
