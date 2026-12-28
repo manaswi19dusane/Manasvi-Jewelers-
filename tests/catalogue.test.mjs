@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
+import { designMetal, isShopPhoto, previewNote } from '../src/catalogue.ts'
 import { categories, collectionPath, designs, designPath, findDesign, inCollection, picture, ranges, searchDesigns, selectDesigns } from '../src/demo.ts'
 
 test('designs have unique URL-safe IDs and a local image', () => {
@@ -9,12 +10,42 @@ test('designs have unique URL-safe IDs and a local image', () => {
   for (const item of designs) {
     assert.match(item.id, /^[a-z0-9-]+$/)
     assert.ok(item.category && item.name && item.description)
-    assert.ok(new Set(item.photos).size >= 2, item.id)
+    if (isShopPhoto(item)) {
+      assert.equal(item.photos.length, 1)
+      assert.ok(item.alt[0])
+    } else assert.ok(new Set(item.photos).size >= 2, item.id)
     for (const photo of item.photos) {
       const path = picture(photo)
       assert.ok(existsSync(new URL('../public' + path, import.meta.url)), path)
     }
   }
+})
+
+test('shop photos are grouped by category and metal without replacing the original designs', () => {
+  const shop = inCollection('shop')
+  assert.equal(shop.length, 19)
+  assert.equal(new Set(shop.map(item => item.photos[0])).size, shop.length)
+  assert.equal(designs.filter(d => !isShopPhoto(d)).length,39)
+  assert.ok(!shop.some(d => d.code === 'MJ-P013'))
+  const counts = { Bracelets: 9, Rings: 1, Jodve: 2, Bangles: 1, Chains: 3, Earrings: 1, 'Pooja articles': 2 }
+  for (const [category, count] of Object.entries(counts)) {
+    const photos = inCollection('shop',category)
+    assert.equal(photos.length,count,category)
+    for (const item of photos) {
+      assert.equal(item.category,category)
+      const metal = item.metal.toLowerCase()
+      const tag = metal === 'silver' && !['Jodve','Pooja articles'].includes(category) ? 'Silver '+category.toLowerCase() : category
+      assert.ok(inCollection(metal,tag).includes(item))
+      assert.ok(searchDesigns(category).includes(item))
+      assert.ok(isShopPhoto(item))
+      assert.equal(item.availability,undefined)
+      assert.equal(designMetal(item),item.metal+' tone')
+      assert.match(item.photos[0],/^shop\//)
+    }
+  }
+  assert.ok(inCollection('shop','Jodve').every(d=>inCollection('wedding','Jodve').includes(d)))
+  assert.match(previewNote(shop),/retouched shop photos/)
+  assert.match(previewNote(designs),/shop photos and design studies/)
 })
 
 test('every design is addressable and searchable by its unique shop code', () => {

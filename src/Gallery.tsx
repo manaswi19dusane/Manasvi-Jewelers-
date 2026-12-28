@@ -4,7 +4,7 @@ import { useStaticView } from './performance'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowRight, MessageCircle, PencilRuler, ZoomIn, ZoomOut } from 'lucide-react'
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom'
-import { classifyMetal, cover, designPath, metalNames, picture, prioritiseSilver, slugify, type Design, type Metal } from './catalogue'
+import { classifyMetal, cover, designMetal, designPath, isShopPhoto, metalNames, picture, previewNote, prioritiseSilver, slugify, type Design, type Metal } from './catalogue'
 import { CompareButton, SaveButton, Share } from './Tray'
 import { EnquiryDialog } from './Enquiry'
 import { SectionTitle } from './ui'
@@ -33,16 +33,17 @@ export function DesignGrid({ items, initialCount = 16 }: { items: Design[], init
             event.currentTarget.style.removeProperty('--ry')
           }}>
             <div className="photo-frame" style={{ viewTransitionName: !still && item.id === transitionId ? 'design-' + item.id : undefined }}>
-              <img loading="lazy" src={cover(item)} alt="" />
+              <img loading="lazy" src={cover(item)} alt="" className={isShopPhoto(item) ? 'shop-photo' : undefined} />
             </div>
           </div>
           <h3 className="mt-4 text-lg sm:text-2xl">{item.name}</h3>
         </Link>
         <SaveButton item={item} />
         <div className="mt-1 flex flex-wrap items-center justify-between gap-x-1 text-xs">
-          <span className="tracking-wider text-stone-600">{[item.metal, item.code].filter(Boolean).join(' · ')}</span>
+          <span className="tracking-wider text-stone-600">{[designMetal(item), item.code].filter(Boolean).join(' · ')}</span>
           <CompareButton item={item} />
         </div>
+        {isShopPhoto(item) && <p className="mt-1 text-xs text-stone-600">Shop photo · AI retouched</p>}
       </motion.article>)}
     </div>
     {items.length > count && <div className="mt-8 text-center"><button className="button outline-button"
@@ -84,6 +85,7 @@ export function Collections() {
   const gold = items.filter(d=>classifyMetal(d.metal)==='gold')
   const other = items.filter(d=>!classifyMetal(d.metal))
   const compact = !slug && !query.trim()
+  const note = previewNote(items)
   return <section className="shell subpage catalogue-page">
     <h1 className="page-title">{metal ? metalNames[metal]+' Jewellery' : range?.name ?? category ?? 'All Collections'}</h1>
     <div className="collection-tools">
@@ -101,7 +103,7 @@ export function Collections() {
       <NavLink end to={'/collections/' + slug}>{metal ? 'All '+metalNames[metal] : 'All'}</NavLink>
       {range.filters.map(name => <NavLink key={name} to={'/collections/' + slug + '/' + slugify(name)}>{name === 'Silver rings' ? 'Silver Rings' : name}</NavLink>)}
     </nav>}
-    <p className="mb-6 text-center text-sm text-stone-600">{items.length} {items.length === 1 ? 'design' : 'designs'}{items.some(d => d.preview) && ' · Illustrative AI design studies'}</p>
+    <p className="mb-6 text-center text-sm text-stone-600">{items.length} {items.length === 1 ? 'design' : 'designs'}{note && ' · ' + note}</p>
     {metal || !items.length ? <DesignGrid items={items}/> : <>
       <MetalGroup items={silver} metal="silver" compact={compact}/>
       <MetalGroup items={gold} metal="gold" compact={compact}/>
@@ -125,9 +127,12 @@ function Magnifier({ item }: { item: Design }) {
     const style = e.currentTarget.style
     style.setProperty('--x', x * 100 + '%')
     style.setProperty('--y', y * 100 + '%')
-    style.setProperty('--lensSize', box.width * 2 + 'px')
-    style.setProperty('--lensX', -x * box.width * 2 + 'px')
-    style.setProperty('--lensY', -y * box.height * 2 + 'px')
+    const img = e.currentTarget.querySelector('img')
+    if (!img?.naturalWidth) return
+    const scale = 2 * Math.min(box.width / img.naturalWidth, box.height / img.naturalHeight)
+    style.setProperty('--lensSize', img.naturalWidth * scale + 'px ' + img.naturalHeight * scale + 'px')
+    style.setProperty('--lensX', (0.5-x) * box.width * 2 + 'px')
+    style.setProperty('--lensY', (0.5-y) * box.height * 2 + 'px')
     if (!still && e.pointerType === 'mouse') setLens(true)
   }
   return <div>
@@ -145,11 +150,11 @@ function Magnifier({ item }: { item: Design }) {
       <span>{zoom ? <ZoomOut /> : <ZoomIn />}</span>
     </button>
     <div className="mt-4 flex flex-wrap items-center gap-3">
-      {item.photos.map((photo, i) => <button className="thumb" key={photo} aria-pressed={index === i}
+      {item.photos.length > 1 && item.photos.map((photo, i) => <button className="thumb" key={photo} aria-pressed={index === i}
         onClick={() => { setIndex(i); setZoom(false) }}>
         <img src={picture(photo)} alt={'Show view ' + (i + 1)} />
       </button>)}
-      <small className="text-stone-600">{zoom ? 'Move or drag to inspect' : item.preview ? 'AI-generated design study' : 'Select the photograph to magnify'}</small>
+      <small className="text-stone-600">{zoom ? 'Move or drag to inspect' : isShopPhoto(item) ? 'AI-retouched shop photo · Select to magnify' : item.preview ? 'AI-generated design study' : 'Select the photograph to magnify'}</small>
     </div>
   </div>
 }
@@ -167,12 +172,13 @@ export function DesignPage() {
     <div className="split">
       <Magnifier item={item} />
       <div>
-        <p className="eyebrow">{[item.metal,item.category,item.code].filter(Boolean).join(' · ')}</p>
+        <p className="eyebrow">{[designMetal(item),item.category,item.code].filter(Boolean).join(' · ')}</p>
         <h1>{item.name}</h1>
         {item.availability && !item.preview && <p className="mt-3 text-sm">
           {item.availability==='available' ? 'In stock' : item.availability==='on_request' ? 'Available on request' : 'Currently unavailable'}
         </p>}
         <p>{item.description}</p>
+        {isShopPhoto(item) && <p className="mb-5 text-sm text-stone-600">Fine details may differ after retouching. Ask us for a current photo and availability.</p>}
         <div className="mb-6 flex flex-wrap gap-3 text-sm underline underline-offset-4">
           {ranges.filter(r => item.collections[r.slug]).map(r => <Link key={r.slug} to={'/collections/' + r.slug}>{r.name}</Link>)}
         </div>

@@ -39,8 +39,9 @@ Open the address printed by Vite, usually [localhost:5173](http://localhost:5173
 | Experience | What to try | Local route |
 | --- | --- | --- |
 | The Vault | Swipe between the necklace, Patlya and Payal scenes. Motion adapts to reduced-motion preferences. | `/` |
-| Gold · सोन्याचे दागिने | Explore 23 studies, including Thushi, Naths and Mangalsutras. | `/collections/gold` |
-| Silver · चांदीचे दागिने | Browse 16 studies, starting with three rings and three pairs of Jodve. | `/collections/silver` |
+| From Our Shop | Browse 19 AI-retouched shop photos by category. Group photos use one reference code per image. | `/collections/shop` |
+| Gold · सोन्याचे दागिने | Explore 23 studies and six shop photos, including bracelets, a ring and hoops. | `/collections/gold` |
+| Silver · चांदीचे दागिने | Browse 16 studies and 13 shop photos, with rings and Jodve featured first. | `/collections/silver` |
 | Wedding | Filter by design type. Each pair of Jodve has one record shared across Wedding and Silver. | `/collections/wedding` |
 | My Jewellery Tray | Combine favourites, create a wedding shortlist and share a selection with family. | `/tray` |
 | Compare | Inspect up to three designs side by side, with their names, IDs and descriptions. | `/compare` |
@@ -52,7 +53,7 @@ Visitors can enquire about a design without placing an order. There are no produ
 
 | Mode | Behaviour |
 | --- | --- |
-| Local development | With both Supabase variables unset, Vite loads [39 sample designs](src/data/designs.json) and [configurable collections](src/data/collections.json). |
+| Local development | With both Supabase variables unset, Vite loads [39 sample designs](src/data/designs.json), [19 shop photos](src/data/shop-photos.json) and [configurable collections](src/data/collections.json). Shop photo metal groups describe appearance. The photos do not establish purity or availability. |
 | Connected showroom | Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. The gallery reads published designs and their approved images. Connection failures offer a retry. |
 | Production without configuration | The catalogue stays empty. Demo studies never become stock records. Replace illustrative artwork with approved photography before launch. |
 

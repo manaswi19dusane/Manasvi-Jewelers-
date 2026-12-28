@@ -4,7 +4,9 @@
 .tilt-frame .photo-frame,.magnifier { border-radius:4px; }
 .magnifier img { aspect-ratio:1; object-fit:contain; transform-origin:var(--x,50%) var(--y,50%); animation:photo-change .42s ease; }
 @keyframes photo-change { from { opacity:.5; } }
-.lens { position:absolute; width:34%; aspect-ratio:1; border-radius:50%; border:1px solid #f7d590; box-shadow:0 5px 24px #0006; pointer-events:none; transform:translate(-50%,-50%); left:var(--x); top:var(--y); background-color:var(--color-ivory); background-size:var(--lensSize) var(--lensSize); background-position:calc(50% + var(--lensX) + var(--lensSize)/2) calc(50% + var(--lensY) + var(--lensSize)/2); }
+.lens { position:absolute; width:34%; aspect-ratio:1; border-radius:50%; border:1px solid #f7d590; box-shadow:0 5px 24px #0006; pointer-events:none; transform:translate(-50%,-50%); left:var(--x); top:var(--y); background-color:var(--color-ivory); background-repeat:no-repeat; background-size:var(--lensSize); background-position:calc(50% + var(--lensX)) calc(50% + var(--lensY)); }
+.photo-frame img.shop-photo { object-fit:contain; background:#011c14; }
+.pick img { object-fit:cover; }
 .collection-tools input { height:51px; }
 .collection-tools select,.collection-tools input { border:0; border-radius:0; border-bottom:1px solid #c9a45d; background:transparent; padding-inline:0; }
 @media(max-width:760px){.collection-tools label:first-child{flex:1 1 100%}}

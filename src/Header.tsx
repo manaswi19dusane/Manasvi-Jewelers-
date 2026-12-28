@@ -2,7 +2,7 @@ import { useCatalogue } from './hooks/useCatalogue'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Bell, ChevronDown, Heart, Menu, Search, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { designPath, cover } from './catalogue'
+import { designMetal, designPath, cover } from './catalogue'
 import { useTray } from './Tray'
 import { Brand, Modal } from './ui'
 import { EnquiryDialog } from './Enquiry'
@@ -23,8 +23,8 @@ function SearchDialog({ close }: { close: () => void }) {
         {!matches.length && <p className="py-4">No designs found. Try a different name or category.</p>}
         {matches.map(item => (
           <Link to={designPath(item)} key={item.id} className="flex items-center gap-4 rounded p-2 hover:bg-emerald/5">
-            <img className="w-14 rounded" src={cover(item)} alt="" />
-            <span>{item.name}<small className="block text-stone-600">{[item.metal,item.category,item.code].filter(Boolean).join(' · ')}</small></span>
+            <img className="size-14 rounded object-contain" loading="lazy" src={cover(item)} alt="" />
+            <span>{item.name}<small className="block text-stone-600">{[designMetal(item),item.category,item.code].filter(Boolean).join(' · ')}</small></span>
           </Link>
         ))}
       </div>
@@ -113,7 +113,7 @@ export function Footer({ openSettings }: { openSettings: () => void }) {
             {contactServiceEnabled && <button onClick={openSettings}>Manage WhatsApp updates</button>}
           </nav>
         </div>
-        <p className="mt-8 border-t border-ivory/20 pt-6 text-xs text-ivory/80">© {new Date().getFullYear()} Manasvi Jewellers{preview ? ' · AI-generated studies for preview only' : ' · Illustrative campaign imagery'}</p>
+        <p className="mt-8 border-t border-ivory/20 pt-6 text-xs text-ivory/80">© {new Date().getFullYear()} Manasvi Jewellers{preview ? ' · AI-retouched shop photos and illustrative design studies' : ' · Illustrative campaign imagery'}</p>
       </div>
     </footer>
   )

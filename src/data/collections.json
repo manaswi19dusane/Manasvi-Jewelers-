@@ -1,6 +1,11 @@
 {
   "ranges": [
     {
+      "slug": "shop",
+      "name": "From Our Shop",
+      "filters": ["Bracelets", "Rings", "Jodve", "Bangles", "Chains", "Earrings", "Pooja articles"]
+    },
+    {
       "slug": "wedding",
       "name": "Wedding Collection",
       "filters": [

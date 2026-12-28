@@ -18,6 +18,15 @@ export type Range = { slug:string, name:string, filters:string[], cover?:string 
 export type Shop = { opening:string, address:string, hours:string, mapUrl:string, whatsapp?:string, phone?:string, logo?:string, name?: string, marathi?:string }
 export const picture = (id: string) => /^(https?:|\/)/.test(id) ? id : '/images/' + id + '.webp'
 export const cover = (item: Design) => picture(item.photos[0])
+export const isShopPhoto = (item: Design) => !!item.preview && !!item.collections.shop
+export const designMetal = (item: Design) => isShopPhoto(item) ? item.metal + ' tone' : item.metal
+export function previewNote(items: Design[]) {
+  const photos = items.some(isShopPhoto)
+  const studies = items.some(item => item.preview && !isShopPhoto(item))
+  if (photos && studies) return 'AI-retouched shop photos and design studies'
+  if (photos) return 'AI-retouched shop photos'
+  return studies ? 'Illustrative AI design studies' : ''
+}
 export const slugify = (name: string) => name.trim().toLowerCase().replace(/\s+/g, '-')
 export const collectionPath = (category: string) => '/collections/' + slugify(category)
 export const designPath = (item: Design) => '/design/' + (item.slug ?? item.id)

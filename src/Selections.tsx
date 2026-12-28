@@ -2,7 +2,7 @@ import { useCatalogue } from './hooks/useCatalogue'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Plus, Trash2, X } from 'lucide-react'
-import { cover, designPath } from './catalogue'
+import { cover, designMetal, designPath, isShopPhoto } from './catalogue'
 import { DesignGrid } from './Gallery'
 import { SaveButton, Share, useTray } from './Tray'
 
@@ -100,12 +100,13 @@ export function ComparePage() {
     <div className="comparison">
       {selectDesigns(compare).map(item => <article key={item.id} className="relative">
         <Link to={designPath(item)}>
-          <div className="photo-frame"><img src={cover(item)} alt={item.name}/></div>
+          <div className="photo-frame"><img className={isShopPhoto(item) ? "shop-photo" : undefined} src={cover(item)} alt={item.name}/></div>
           <h2 className="my-3 text-xl sm:text-3xl">{item.name}</h2>
         </Link>
         <button className="save-button" aria-label={'Remove ' + item.name + ' from comparison'}
           onClick={() => compareWith(compare.filter(id => id !== item.id))}><X size={18}/></button>
-        <small>{[item.metal, item.category, item.code].filter(Boolean).join(' · ')}</small>
+        <small>{[designMetal(item), item.category, item.code].filter(Boolean).join(' · ')}</small>
+        {isShopPhoto(item) && <p className="mt-1 text-xs text-stone-600">Shop photo · AI retouched</p>}
         <p className="my-4 text-sm text-stone-700 sm:text-base">{item.description}</p>
         <SaveButton label item={item} />
       </article>)}

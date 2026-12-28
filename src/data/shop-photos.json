@@ -1,0 +1,236 @@
+[
+  {
+    "id": "braided-bracelet",
+    "code": "MJ-P004",
+    "name": "Braided Bracelet",
+    "category": "Bracelets",
+    "description": "A rounded braid meets two smooth end caps and a curved hook.",
+    "collections": {
+      "silver": [
+        "Silver bracelets"
+      ]
+    }
+  },
+  {
+    "id": "textured-band",
+    "code": "MJ-P016",
+    "name": "Textured Band",
+    "category": "Rings",
+    "description": "A fine-grained centre panel runs between polished, stepped edges.",
+    "collections": {
+      "gold": [
+        "Rings"
+      ]
+    }
+  },
+  {
+    "id": "faceted-hoops",
+    "code": "MJ-P017",
+    "name": "Faceted Hoops",
+    "category": "Earrings",
+    "description": "Small hinged hoops with angular cuts along the lower curve.",
+    "collections": {
+      "gold": [
+        "Earrings"
+      ]
+    }
+  },
+  {
+    "id": "twin-ball-kada",
+    "code": "MJ-P002",
+    "name": "Twin Ball Kada",
+    "category": "Bangles",
+    "description": "Two rounded ends meet between wrapped sections on a narrow, smooth band.",
+    "collections": {
+      "silver": [
+        "Silver bangles"
+      ]
+    }
+  },
+  {
+    "id": "enamel-jodve",
+    "code": "MJ-P020",
+    "name": "Enamel Jodve",
+    "category": "Jodve",
+    "description": "A tray of paired toe rings with colourful floral and leaf motifs. Mention the row and motif when enquiring.",
+    "collections": {
+      "silver": [
+        "Jodve"
+      ],
+      "wedding": [
+        "Jodve"
+      ]
+    }
+  },
+  {
+    "id": "oval-link-bracelet",
+    "code": "MJ-P012",
+    "name": "Oval Link Bracelet",
+    "category": "Bracelets",
+    "description": "Matte oval plates alternate with short runs of polished links.",
+    "collections": {
+      "gold": [
+        "Bracelets"
+      ]
+    }
+  },
+  {
+    "id": "curb-chain",
+    "code": "MJ-P007",
+    "name": "Curb Chain",
+    "category": "Chains",
+    "description": "Flattened interlocking links follow the curve of this narrow chain.",
+    "collections": {
+      "silver": [
+        "Silver chains"
+      ]
+    }
+  },
+  {
+    "id": "horse-rider-plaque",
+    "code": "MJ-P014",
+    "name": "Horse and Rider Plaque",
+    "category": "Pooja articles",
+    "description": "A peaked frame surrounds a raised horse and rider motif.",
+    "collections": {
+      "silver": [
+        "Pooja articles"
+      ]
+    }
+  },
+  {
+    "id": "faceted-link-bracelet",
+    "code": "MJ-P001",
+    "name": "Faceted Link Bracelet",
+    "category": "Bracelets",
+    "description": "A close view of a wide bracelet with overlapping, angled links.",
+    "collections": {
+      "silver": [
+        "Silver bracelets"
+      ]
+    }
+  },
+  {
+    "id": "textured-link-bracelet",
+    "code": "MJ-P010",
+    "name": "Textured Link Bracelet",
+    "category": "Bracelets",
+    "description": "A close view of repeating polished links with small textured panels.",
+    "collections": {
+      "gold": [
+        "Bracelets"
+      ]
+    }
+  },
+  {
+    "id": "patterned-jodve",
+    "code": "MJ-P019",
+    "name": "Patterned Jodve",
+    "category": "Jodve",
+    "description": "Paired toe rings with engraved leaves, flowers and coloured accents. Mention the row and motif when enquiring.",
+    "collections": {
+      "silver": [
+        "Jodve"
+      ],
+      "wedding": [
+        "Jodve"
+      ]
+    }
+  },
+  {
+    "id": "woven-chains",
+    "code": "MJ-P003",
+    "name": "Chain Weaves",
+    "category": "Chains",
+    "description": "A selection of curb, braided and twisted chains, shown together to compare the weaves.",
+    "collections": {
+      "silver": [
+        "Silver chains"
+      ]
+    }
+  },
+  {
+    "id": "open-curb-bracelet",
+    "code": "MJ-P011",
+    "name": "Curb Link Bracelet",
+    "category": "Bracelets",
+    "description": "Broad interlocking links with fine diagonal lines along the edges.",
+    "collections": {
+      "gold": [
+        "Bracelets"
+      ]
+    }
+  },
+  {
+    "id": "motif-bracelets",
+    "code": "MJ-P005",
+    "name": "Octagonal Motif Bracelets",
+    "category": "Bracelets",
+    "description": "Fine chain bracelets with octagonal centrepieces and adjustable ends.",
+    "collections": {
+      "silver": [
+        "Silver bracelets"
+      ]
+    }
+  },
+  {
+    "id": "rose-bracelets",
+    "code": "MJ-P008",
+    "name": "Rose-Tone Bracelets",
+    "category": "Bracelets",
+    "description": "A close view of four warm-toned designs with contrasting link widths and centre plates.",
+    "collections": {
+      "gold": [
+        "Bracelets"
+      ]
+    }
+  },
+  {
+    "id": "relief-plaques",
+    "code": "MJ-P015",
+    "name": "Devotional Plaques",
+    "category": "Pooja articles",
+    "description": "Three embossed devotional plaques with peaked borders and individual relief motifs.",
+    "collections": {
+      "silver": [
+        "Pooja articles"
+      ]
+    }
+  },
+  {
+    "id": "chain-widths",
+    "code": "MJ-P018",
+    "name": "Curb Chain Widths",
+    "category": "Chains",
+    "description": "Six curb chains arranged from broad to narrow for a side-by-side look at the links.",
+    "collections": {
+      "silver": [
+        "Silver chains"
+      ]
+    }
+  },
+  {
+    "id": "plate-woven-bracelets",
+    "code": "MJ-P006",
+    "name": "Plate and Woven Bracelets",
+    "category": "Bracelets",
+    "description": "Wide plate bracelets alongside narrower woven styles with varied link patterns.",
+    "collections": {
+      "silver": [
+        "Silver bracelets"
+      ]
+    }
+  },
+  {
+    "id": "engraved-plate-bracelets",
+    "code": "MJ-P009",
+    "name": "Engraved Plate Bracelets",
+    "category": "Bracelets",
+    "description": "A selection of wide bracelets combining octagonal centre plates with curved links.",
+    "collections": {
+      "silver": [
+        "Silver bracelets"
+      ]
+    }
+  }
+]
