@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { designMetal, isShopPhoto, previewNote } from '../src/catalogue.ts'
+import { designMetal, isShopPhoto, photoLabel, previewNote } from '../src/catalogue.ts'
 import originals from '../src/data/designs.json' with { type: 'json' }
 import { categories, collectionPath, designs, designPath, findDesign, inCollection, picture, ranges, searchDesigns, selectDesigns } from '../src/demo.ts'
 
@@ -24,11 +24,12 @@ test('designs have unique URL-safe IDs and a local image', () => {
 
 test('shop photos are grouped by category and metal without replacing the original designs', () => {
   const shop = designs.filter(isShopPhoto)
-  assert.equal(shop.length, 19)
+  assert.equal(shop.length, 20)
   assert.equal(new Set(shop.map(item => item.photos[0])).size, shop.length)
   assert.equal(designs.filter(d => !isShopPhoto(d)).length,39)
-  assert.ok(!shop.some(d => d.code === 'MJ-P013'))
-  const counts = { Bracelets: 9, Rings: 1, Jodve: 2, Bangles: 1, Chains: 3, Earrings: 1, 'Pooja articles': 2 }
+  assert.deepEqual(shop.map(d=>d.code).sort(),Array.from({length:20},(_,i)=>'MJ-P'+String(i+1).padStart(3,'0')))
+  assert.deepEqual(searchDesigns('MJ-P'), shop)
+  const counts = { Bracelets: 9, Rings: 1, Jodve: 2, Bangles: 1, Chains: 3, Earrings: 2, 'Pooja articles': 2 }
   for (const [category, count] of Object.entries(counts)) {
     const photos = shop.filter(d=>d.category===category)
     assert.equal(photos.length,count,category)
@@ -45,8 +46,17 @@ test('shop photos are grouped by category and metal without replacing the origin
     }
   }
   assert.ok(shop.filter(d=>d.category==='Jodve').every(d=>inCollection('wedding','Jodve').includes(d)))
-  assert.match(previewNote(shop),/retouched shop photos/)
-  assert.match(previewNote(designs),/shop photos and design studies/)
+  assert.match(previewNote(shop),/retouched photos and references/)
+  assert.match(previewNote(designs),/photos and design studies/)
+})
+
+test('the credited hoop reference is searchable in Gold earrings without a stock claim', () => {
+  const [hoops] = searchDesigns('MJ-P013')
+  assert.equal(hoops.category,'Earrings')
+  assert.ok(inCollection('gold','Earrings').includes(hoops))
+  assert.deepEqual(searchDesigns('Mantu Jewellers'),[hoops])
+  assert.equal(photoLabel(hoops),'Reference · Mantu Jewellers')
+  assert.equal(hoops.availability,undefined)
 })
 
 test('original designs and category covers stay first with no separate shop collection', () => {

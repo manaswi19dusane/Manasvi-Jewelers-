@@ -1,17 +1,19 @@
 import { useCatalogue } from './hooks/useCatalogue'
 import { motion } from 'motion/react'
 import { useStaticView } from './performance'
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useRef, useState, type PointerEvent } from 'react'
 import { ArrowRight, MessageCircle, PencilRuler, ZoomIn, ZoomOut } from 'lucide-react'
-import { Link, Navigate, NavLink, useNavigate, useParams } from 'react-router-dom'
-import { classifyMetal, cover, designMetal, designPath, isShopPhoto, metalNames, picture, previewNote, prioritiseSilver, slugify, type Design, type Metal } from './catalogue'
+import { Link, Navigate, NavLink, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { classifyMetal, cover, designMetal, designPath, isShopPhoto, metalNames, photoLabel, picture, previewNote, prioritiseSilver, slugify, type Design, type Metal } from './catalogue'
 import { CompareButton, SaveButton, Share } from './Tray'
 import { EnquiryDialog } from './Enquiry'
 import { SectionTitle } from './ui'
 
 export function DesignGrid({ items, initialCount = 16 }: { items: Design[], initialCount?: number }) {
   const still = useStaticView()
-  const [count, setCount] = useState(initialCount)
+  const [extra, setExtra] = useState(0)
+  // In the showcase, new photos follow the existing designs. Keep them visible on scroll.
+  const count = items.some(isShopPhoto) ? items.length : initialCount + extra
   const [transitionId,setTransitionId] = useState('')
   function tilt(event: PointerEvent<HTMLDivElement>) {
     if (still || event.pointerType !== 'mouse') return
@@ -43,11 +45,11 @@ export function DesignGrid({ items, initialCount = 16 }: { items: Design[], init
           <span className="tracking-wider text-stone-600">{[designMetal(item), item.code].filter(Boolean).join(' · ')}</span>
           <CompareButton item={item} />
         </div>
-        {isShopPhoto(item) && <p className="mt-1 text-xs text-stone-600">Shop photo · AI retouched</p>}
+        {isShopPhoto(item) && <p className="mt-1 text-xs text-stone-600">{photoLabel(item)}</p>}
       </motion.article>)}
     </div>
     {items.length > count && <div className="mt-8 text-center"><button className="button outline-button"
-      onClick={() => setCount(count+16)}>Show more designs</button></div>}
+      onClick={() => setExtra(n => n+16)}>Show more designs</button></div>}
   </>
 }
 
@@ -71,15 +73,21 @@ export function Collections() {
   const {ranges,categories,designs,inCollection,searchDesigns} = useCatalogue()
   const { slug, filter } = useParams()
   const navigate = useNavigate()
-  const [query,setQuery] = useState('')
-  useEffect(()=>setQuery(''),[slug])
+  const [params, setParams] = useSearchParams()
+  const query = params.get('q') ?? ''
+  function setQuery(value: string) {
+    const next = new URLSearchParams(params)
+    if (value) next.set('q',value)
+    else next.delete('q')
+    setParams(next,{replace:true,preventScrollReset:true})
+  }
   const range = ranges.find(r => r.slug === slug)
   const category = categories.find(name => slugify(name) === slug)
   const tag = range?.filters.find(name => slugify(name) === filter)
   if (slug === 'shop' && !range) {
     const destination = filter && categories.some(name => slugify(name) === filter)
       ? '/collections/' + filter : '/collections'
-    return <Navigate to={destination} replace />
+    return <Navigate to={destination + '?q=MJ-P'} replace />
   }
   if ((slug && !range && !category) || (filter && !tag)) return <Missing />
   const matching = range ? inCollection(range.slug, tag) : designs.filter(d => !category || d.category === category)
@@ -159,7 +167,7 @@ function Magnifier({ item }: { item: Design }) {
         onClick={() => { setIndex(i); setZoom(false) }}>
         <img src={picture(photo)} alt={'Show view ' + (i + 1)} />
       </button>)}
-      <small className="text-stone-600">{zoom ? 'Move or drag to inspect' : isShopPhoto(item) ? 'AI-retouched shop photo · Select to magnify' : item.preview ? 'AI-generated design study' : 'Select the photograph to magnify'}</small>
+      <small className="text-stone-600">{zoom ? 'Move or drag to inspect' : isShopPhoto(item) ? photoLabel(item) + ' · Select to magnify' : item.preview ? 'AI-generated design study' : 'Select the photograph to magnify'}</small>
     </div>
   </div>
 }
@@ -183,7 +191,9 @@ export function DesignPage() {
           {item.availability==='available' ? 'In stock' : item.availability==='on_request' ? 'Available on request' : 'Currently unavailable'}
         </p>}
         <p>{item.description}</p>
-        {isShopPhoto(item) && <p className="mb-5 text-sm text-stone-600">Fine details may differ after retouching. Ask us for a current photo and availability.</p>}
+        {item.photoCredit
+          ? <p className="mb-5 text-sm text-stone-600">AI-retouched reference from {item.photoCredit}. This piece is not listed as Manasvi stock.</p>
+          : isShopPhoto(item) && <p className="mb-5 text-sm text-stone-600">Fine details may differ after retouching. Ask us for a current photo and availability.</p>}
         <div className="mb-6 flex flex-wrap gap-3 text-sm underline underline-offset-4">
           {ranges.filter(r => item.collections[r.slug]).map(r => <Link key={r.slug} to={'/collections/' + r.slug}>{r.name}</Link>)}
         </div>

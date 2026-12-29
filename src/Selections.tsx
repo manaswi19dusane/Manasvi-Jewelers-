@@ -2,7 +2,7 @@ import { useCatalogue } from './hooks/useCatalogue'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Plus, Trash2, X } from 'lucide-react'
-import { cover, designMetal, designPath, isShopPhoto } from './catalogue'
+import { cover, designMetal, designPath, isShopPhoto, photoLabel } from './catalogue'
 import { DesignGrid } from './Gallery'
 import { SaveButton, Share, useTray } from './Tray'
 
@@ -106,7 +106,7 @@ export function ComparePage() {
         <button className="save-button" aria-label={'Remove ' + item.name + ' from comparison'}
           onClick={() => compareWith(compare.filter(id => id !== item.id))}><X size={18}/></button>
         <small>{[designMetal(item), item.category, item.code].filter(Boolean).join(' · ')}</small>
-        {isShopPhoto(item) && <p className="mt-1 text-xs text-stone-600">Shop photo · AI retouched</p>}
+        {isShopPhoto(item) && <p className="mt-1 text-xs text-stone-600">{photoLabel(item)}</p>}
         <p className="my-4 text-sm text-stone-700 sm:text-base">{item.description}</p>
         <SaveButton label item={item} />
       </article>)}

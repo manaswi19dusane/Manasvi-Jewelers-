@@ -36,6 +36,19 @@
     }
   },
   {
+    "id": "rounded-hoops",
+    "code": "MJ-P013",
+    "name": "Rounded Hoop Earrings",
+    "category": "Earrings",
+    "photoCredit": "Mantu Jewellers",
+    "description": "Small rounded hoops with hinged closures. This photograph is a design reference for a custom enquiry.",
+    "collections": {
+      "gold": [
+        "Earrings"
+      ]
+    }
+  },
+  {
     "id": "twin-ball-kada",
     "code": "MJ-P002",
     "name": "Twin Ball Kada",

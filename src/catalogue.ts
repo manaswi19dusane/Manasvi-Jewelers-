@@ -12,6 +12,7 @@ export type Design = {
   alt?: string[]
   preview?: boolean
   retouched?: boolean
+  photoCredit?: string
   featured?: boolean
   collections: Partial<Record<string, string[]>>
 }
@@ -20,11 +21,15 @@ export type Shop = { opening:string, address:string, hours:string, mapUrl:string
 export const picture = (id: string) => /^(https?:|\/)/.test(id) ? id : '/images/' + id + '.webp'
 export const cover = (item: Design) => picture(item.photos[0])
 export const isShopPhoto = (item: Design) => item.retouched === true
+export const photoLabel = (item: Design) => item.photoCredit
+  ? 'Reference · ' + item.photoCredit
+  : 'Shop photo · AI retouched'
 export const designMetal = (item: Design) => isShopPhoto(item) ? item.metal + ' tone' : item.metal
 export function previewNote(items: Design[]) {
   const photos = items.some(isShopPhoto)
   const studies = items.some(item => item.preview && !isShopPhoto(item))
-  if (photos && studies) return 'AI-retouched shop photos and design studies'
+  if (photos && studies) return 'AI-retouched photos and design studies'
+  if (items.some(item=>item.photoCredit)) return 'AI-retouched photos and references'
   if (photos) return 'AI-retouched shop photos'
   return studies ? 'Illustrative AI design studies' : ''
 }
@@ -90,8 +95,8 @@ export function catalogue(designs: Design[], configuredRanges: Range[], shop: Sh
     })
     return slug === 'silver' && !filter ? prioritiseSilver(matches) : matches
   }
-  const indexed = designs.map(({ name, category, description, code, collections, marathi, metal }) =>
-    [name,marathi,code,category,metal,category === "Jodve" ? "jodwe toe rings जोडवे" : "",description,...Object.keys(collections),...Object.values(collections).flat()].join(' ').toLowerCase())
+  const indexed = designs.map(({ name, category, description, code, collections, marathi, metal, photoCredit }) =>
+    [name,marathi,code,category,metal,photoCredit,category === "Jodve" ? "jodwe toe rings जोडवे" : "",description,...Object.keys(collections),...Object.values(collections).flat()].join(' ').toLowerCase())
   function searchDesigns(query:string) {
     const terms = query.toLowerCase().trim().split(/\s+/)
     return designs.filter((_,i) => terms.every(term => indexed[i].includes(term)))
