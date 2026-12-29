@@ -1,15 +1,22 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { catalogue, type Catalogue } from '../catalogue'
+import { catalogue, withShowcase, type Catalogue } from '../catalogue'
 import defaults from '../data/showroom.json'
 
 const blank = catalogue([], [], defaults)
 const Context = createContext<Catalogue>(blank)
+const RefreshContext = createContext<() => void>(()=>{})
+export const useRefreshCatalogue = () => useContext(RefreshContext)
 export const useCatalogue = () => useContext(Context)
-const configured = import.meta.env.VITE_SUPABASE_URL || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+export const configured = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY)
 let pending: Promise<Catalogue> | undefined
 
-function read(): Promise<Catalogue> {
-  if (configured) return import('../services/productService').then(api => api.readCatalogue())
+async function read(): Promise<Catalogue> {
+  if (configured) {
+    const live = import('../services/productService').then(api => api.readCatalogue())
+    if (import.meta.env.MODE !== 'showcase') return live
+    const [base, extra] = await Promise.all([import('../demo'), live.catch(() => null)])
+    return extra ? withShowcase(base.demo, extra) : base.demo
+  }
   if (import.meta.env.DEV || import.meta.env.MODE === 'showcase') return import('../demo').then(module => module.demo)
   return Promise.resolve(blank)
 }
@@ -29,7 +36,11 @@ export function CatalogueProvider({children}: {children: ReactNode}) {
     <button className="button" onClick={()=>{pending=undefined;setError(false);setAttempt(attempt+1)}}>Try again</button>
   </main>
   if (!data) return <main className="loading-vault" aria-busy="true" aria-label="Loading catalogue">
-    <img src="/m.svg" width="55" alt="Manasvi Jewellers"/><div/><div/><div/>
+    <img src="/dm.svg" width="55" height="55" alt="Dusane’s Manasvi Jewellers"/><div/><div/><div/>
   </main>
-  return <Context value={data}>{children}</Context>
+  function refresh() {
+    pending = undefined
+    setAttempt(n=>n+1)
+  }
+  return <Context value={data}><RefreshContext value={refresh}>{children}</RefreshContext></Context>
 }

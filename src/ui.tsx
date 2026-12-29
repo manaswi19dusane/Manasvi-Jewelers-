@@ -7,12 +7,14 @@ import { Link } from 'react-router-dom'
 export function Brand() {
   const { shop } = useCatalogue()
   return (
-    <Link to="/home" aria-label="Manasvi Jewellers · मनस्वी ज्वेलर्स" className="vault-brand">
-      <motion.img width="54" height="57" src={shop.logo || "/m.svg"} alt=""
+    <Link to="/home" aria-label="Dusane’s Manasvi Jewellers · मनस्वी ज्वेलर्स" className="vault-brand">
+      <motion.img width="54" height="54" src={shop.logo || "/dm.svg"} alt=""
         initial={{ opacity: .35, scale: .85, rotateY: -42 }} animate={{ opacity: 1, scale: 1, rotateY: 0 }}
         transition={{ duration: .94, ease: 'easeOut' }} whileHover={{ scale: 1.06 }} />
       <motion.span initial={{clipPath: 'inset(0 90% 0 0)'}} animate={{clipPath: 'inset(0 0% 0 0)'}}
-        transition={{ duration: .84, ease: 'easeOut' }}>Manasvi<small>Jewellers</small></motion.span>
+        transition={{ duration: .84, ease: 'easeOut' }}>
+        <small>Dusane’s</small>Manasvi<small>Jewellers</small>
+      </motion.span>
     </Link>
   )
 }

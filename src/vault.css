@@ -4,9 +4,11 @@
 .vault-header{height:var(--mast);box-shadow:0 1px 0 #c9a45d42}
 .vault-header .shell{width:min(89%,1720px)}
 .vault-brand{display:flex;gap:14px;align-items:center;perspective:360px}
-.vault-brand img{width:clamp(44px,3.6vw,65px)}
-.vault-brand span{font:500 clamp(21px,1.7vw,34px)/1.18 var(--font-display);text-transform:uppercase;letter-spacing:.16em;color:var(--champagne)}
-.vault-brand small{display:block;font:500 .48em/1.6 var(--font-sans);letter-spacing:.39em;text-align:center;padding-top:3px}
+.vault-brand img{width:clamp(49px,4.1vw,72px);height:auto;object-fit:contain}
+.vault-brand span{font:500 clamp(21px,1.7vw,34px)/1.18 var(--font-display);text-transform:uppercase;letter-spacing:.16em;color:var(--champagne);text-align:center}
+.vault-brand small{display:block;font:500 max(9px,.45em)/1.4 var(--font-sans);letter-spacing:.36em;padding-top:.3em}
+.vault-brand small:first-child{letter-spacing:.25em;padding:0 0 .1em;display:flex;align-items:center;gap:.7em}
+.vault-brand small:first-child::before,.vault-brand small:first-child::after{content:"";flex:1;height:1px;background:currentColor;opacity:.55}
 .vault-footer nav{max-width:730px}
 .marathi{color:#e7cd9e;font-family:"Noto Sans Devanagari",sans-serif;margin-top:15px}
 .vault-header .primary-nav{font-weight:400}
@@ -94,7 +96,7 @@ html:not([data-motion=static]) .scene[aria-hidden=false] img{animation:aperture 
 @media(max-width:760px){
 :root{--mast:68px}
 .vault-brand{gap:8px}
-.vault-brand img{width:36px}
+.vault-brand img{width:40px}
 .vault-brand span{font-size:18px}
 .vault-header .header-actions{gap:0}
 .vault{min-height:calc(100svh - var(--mast));justify-content:center;background:linear-gradient(#010e0b,#022019)}

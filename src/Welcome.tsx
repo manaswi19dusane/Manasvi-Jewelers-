@@ -113,8 +113,8 @@ export function Welcome({ onEnter }: { onEnter: (visitor: Customer | null) => vo
       <div className="welcome-photo">
         <img src="/images/welcome-thushi.webp" fetchPriority="high" alt="Traditional gold thushi with a ruby-red centre on ivory silk" />
         <div className="monogram" aria-hidden="true">
-          <Lotus />
-          <span className="initial">M</span>
+          <span className="initial" />
+          <span className="family-name">Dusane’s</span>
           <span className="brand-name">Manasvi</span>
           <span className="brand-line">Jewellers</span>
         </div>
@@ -122,7 +122,7 @@ export function Welcome({ onEnter }: { onEnter: (visitor: Customer | null) => vo
       </div>
       <section className="welcome-panel">
         <div className="welcome-content">
-          <h1>Welcome to<br />Manasvi Jewellers</h1>
+          <h1>Welcome to Dusane’s<br />Manasvi Jewellers</h1>
           <div className="welcome-divider"><Lotus /></div>
           <p className="welcome-opening">Grand opening · {shop.opening}</p>
           {contactServiceEnabled

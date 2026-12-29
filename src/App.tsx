@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState, useRef } from 'react'
+import { lazy, Suspense, useLayoutEffect, useState, useRef } from 'react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { TrayProvider } from './Tray'
@@ -11,6 +11,8 @@ import { ShowroomInfo } from './ShowroomInfo'
 import { picture } from './catalogue'
 import { Welcome, Preferences } from './Welcome'
 import { contactServiceEnabled, Visitor, type Customer } from './visitor'
+
+const Owner = lazy(() => import('./Owner'))
 
 function Story() {
   return (
@@ -37,8 +39,10 @@ export default function App() {
     if (!pathname.startsWith('/collections') || previous.current.split('/')[2] !== pathname.split('/')[2]) window.scrollTo(0, 0)
     previous.current = pathname
     setPreferences(false)
-    const title = document.querySelector('main h1')?.textContent
-    document.title = ['/', '/home'].includes(pathname) ? 'Manasvi Jewellers | मनस्वी ज्वेलर्स' : title + ' | Manasvi Jewellers'
+    const title = pathname === '/owner' ? 'Owner studio' : document.querySelector('main h1')?.textContent
+    document.title = ['/', '/home', '/welcome'].includes(pathname) || !title
+      ? 'Dusane’s Manasvi Jewellers | मनस्वी ज्वेलर्स'
+      : title + ' | Dusane’s Manasvi Jewellers'
   }, [pathname])
 
   if (pathname === '/welcome') return <Welcome onEnter={setVisitor} />
@@ -60,6 +64,7 @@ function Showroom({ openSettings }: { openSettings: () => void }) {
         <Routes>
           <Route index element={<Home />} />
           <Route path="home" element={<Home />} />
+          <Route path="owner" element={<Suspense fallback={<p className="subpage text-center">Opening owner studio…</p>}><Owner /></Suspense>} />
           <Route path="collections/:slug?/:filter?" element={<Collections />} />
           <Route path="design/:id" element={<DesignPage />} />
           <Route path="custom-jewellery" element={<Studio />} />

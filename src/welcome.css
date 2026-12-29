@@ -32,15 +32,13 @@
   padding-top: 3cqh;
 }
 .welcome-lotus { width: 1.6em; height: auto; color: #bc8c38; }
-.monogram .welcome-lotus { color: #e3b65e; }
 .initial {
-  font-size: 2.68em;
-  line-height: .81;
+  width: 2.15em;
+  aspect-ratio: 1;
+  mask: url('/dm.svg') center / contain no-repeat;
   background: linear-gradient(105deg,#ca9238 24%,#fff4c6 41%,#dda957 56%,#ffda96 85%) 100% 0 / 250% 100%;
-  color: transparent;
-  background-clip: text;
-  padding: .05em .05em .09em;
 }
+.family-name { font: 500 max(10px, .44em)/1.3 var(--font-sans); letter-spacing: .26em; padding-left: .26em; margin-top: .75em; }
 .brand-name { margin-top: .08em; letter-spacing: .15em; padding-left: .15em; }
 .brand-line {
   display: flex;

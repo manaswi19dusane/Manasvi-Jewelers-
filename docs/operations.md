@@ -8,11 +8,19 @@ Use Node.js 24. Start with `npm ci` and `npm run dev`. Leave the Supabase variab
 
 1. Use a dedicated development project. For a fresh local stack, install Docker Desktop and run `npx supabase start` in this directory. The CLI uses `supabase/config.jsonc` and applies the SQL under `supabase/migrations`. The taxonomy seed contains categories and collections only. Review migrations before applying them to any existing database.
 2. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the ignored `.env.local` file. Use the project's URL and an `sb_publishable_` key. Never put privileged credentials in client variables. Restart Vite. Leave both variables absent for the local design demo.
-3. Use a trusted database operator to associate an existing Supabase Auth user with an active admin profile. Public role assignment is disabled. No customer login or administrator interface is required.
+3. Set up the single shop owner as described below. Public role assignment is disabled. Customers do not need to log in.
 4. For a development product, use an active category, unique slug and design code. Set publication to published and published_at to a past timestamp. Attach collection IDs with optional filter labels and approved WebP or AVIF objects at `<product UUID>/<filename>`. Add the corresponding product_images rows with meaningful alt text. The first primary image takes priority, then display order. Unpublished designs and products without usable photographs stay out of the gallery. Use test data only in a test environment.
 5. Set the single store_settings row for the store name, opening date, verified contact details, address, hours and directions. Use the supplied bucket paths for images. Keep stable product IDs for saved trays and slugs for design QR links. Generate QR codes only after authorised deployment.
 
 Run `npm test`, `npm run test:db`, `npm run build` and `npm run test:api` with a configured development backend. The API check is read-only. See [architecture and ER diagram](../ARCHITECTURE.md), [verification status](../PROGRESS.md) and [Vault artwork](vault.md). `npm run types:db` regenerates TypeScript types from the migrated embedded database.
+
+## Owner photos
+
+1. On a dedicated project, apply the migrations in order and the taxonomy in `supabase/seed.sql`. The owner migration limits catalogue and public asset writes to one active owner. Existing non-owner admins can still inspect private requests. Resolve any duplicate active owners before applying it.
+2. Disable public sign-ups. Invite the owner through Supabase Auth with a configured password setup flow and verify their identity and confirmed email. Use a trusted SQL operator to assign the verified Auth user ID the single active `owner` profile. Do not base permissions on editable user metadata. Never commit the owner’s email, password or service keys.
+3. Set the public project URL and publishable key for the Vercel build. Redeploy in showcase mode to keep the existing catalogue alongside the new products. Without those settings the owner page disables uploads.
+4. Open `/owner` over HTTPS and sign in. Use **Take photo** on a supported phone or **Choose from gallery**. Select the metal and category, name the design, review the preview and choose **Publish to website**. This makes the processed photo public. Owner sessions stay in memory. Leaving the page or reaching 30 minutes signs the owner out of the editor. Sign out before sharing your device.
+5. To revoke access, deactivate the profile and revoke the Auth sessions. Check owner and guest access with `npm run test:db` locally before deployment and verify a real phone upload on the intended project with the owner.
 
 ## Customer contacts and WhatsApp updates
 

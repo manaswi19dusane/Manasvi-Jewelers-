@@ -8,7 +8,7 @@ import {readCollections} from './collectionService'
 const pageSize = 200
 async function page(after?:string) {
   let query = supabase.from('products')
-    .select('id,slug,design_id,name,name_marathi,description,category_id,metal_type,availability_status,is_featured,is_new_arrival,product_images(storage_path,alt_text,is_primary,display_order),product_collections(collection_id,filters)')
+    .select('id,slug,design_id,name,name_marathi,description,category_id,metal_type,availability_status,is_featured,is_new_arrival,published_at,product_images(storage_path,alt_text,is_primary,display_order),product_collections(collection_id,filters)')
     .eq('publication_status','published').order('id').limit(pageSize)
   if (after) query = query.gt('id',after)
   const {data,error} = await query
@@ -29,7 +29,7 @@ export async function readCatalogue(){
   const categoryNames = new Map(categories.map(c=>[c.id,c.name]))
   const slugs = new Map(collections.map(c=>[c.id,c.slug]))
   const items: Design[] = []
-  for (const row of rows) {
+  for (const row of rows.sort((a,b) => Date.parse(b.published_at!) - Date.parse(a.published_at!))) {
     const category = categoryNames.get(row.category_id)
     const photos = row.product_images.sort((a,b)=>Number(b.is_primary)-Number(a.is_primary) ||
       a.display_order-b.display_order || a.storage_path.localeCompare(b.storage_path))

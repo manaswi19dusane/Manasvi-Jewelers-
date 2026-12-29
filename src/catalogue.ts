@@ -105,3 +105,19 @@ export function catalogue(designs: Design[], configuredRanges: Range[], shop: Sh
     images: options.images ?? {}, preview: options.preview ?? false }
 }
 export type Catalogue = ReturnType<typeof catalogue>
+
+// Keep the original showcase, its filters, saved IDs and links when the owner adds real pieces.
+export function withShowcase(base: Catalogue, live: Catalogue) {
+  const ranges = base.ranges.map(range => {
+    const extra = live.ranges.find(r => r.slug === range.slug)
+    return extra ? { ...range, ...extra, filters: [...new Set([...range.filters, ...extra.filters])] } : range
+  })
+  const ids = new Set(live.designs.flatMap(d => [d.id, d.slug, d.code]))
+  return catalogue([
+    ...live.designs, ...base.designs.filter(d => !ids.has(d.id) && !ids.has(d.code))
+  ], [...ranges, ...live.ranges.filter(r => !ranges.some(old => old.slug === r.slug))], live.shop, {
+    preview: true, images: live.images, highlights: base.highlights,
+    categories: [...new Set([...base.categories, ...live.categories])],
+    studioCategories: [...base.studioCategories, ...live.studioCategories],
+  })
+}

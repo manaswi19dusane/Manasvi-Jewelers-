@@ -7,7 +7,7 @@ import { Modal } from './ui'
 
 export type Combination = { name: string, ids: string[] }
 type TrayData = { saved: string[], lists: Combination[], compare: string[] }
-const key = import.meta.env.VITE_SUPABASE_URL ? 'manasvi.tray.v1.' + import.meta.env.VITE_SUPABASE_URL : 'manasvi.tray.v1'
+const key = import.meta.env.VITE_SUPABASE_URL && import.meta.env.MODE !== 'showcase' ? 'manasvi.tray.v1.' + import.meta.env.VITE_SUPABASE_URL : 'manasvi.tray.v1'
 
 function read(clean: (ids:unknown)=>string[]): TrayData {
   try {
