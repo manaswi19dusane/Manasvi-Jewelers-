@@ -75,7 +75,7 @@ export function Header({ openSettings }: { openSettings: () => void }) {
           </div>
           <NavLink to="/studio">Design Studio</NavLink>
           <NavLink className="mobile-link" to="/our-story">Our Story</NavLink>
-          <NavLink className="mobile-link" to="/showroom">Showroom</NavLink>
+          <NavLink className="mobile-link" to="/showroom">Shop</NavLink>
           {contactServiceEnabled && <button className="mobile-link" onClick={() => { close(); openSettings() }}><Bell size={17}/>Shop updates</button>}
           <button className="mobile-enquire button" onClick={() => setPanel('enquire')}>Enquire Now</button>
         </nav>
@@ -106,7 +106,7 @@ export function Footer({ openSettings }: { openSettings: () => void }) {
             <Link to="/collections">Collections</Link>
             <Link to="/studio">Design Studio</Link>
             <Link to="/compare">Compare</Link>
-            <Link to="/showroom">Showroom</Link>
+            <Link to="/showroom">Shop</Link>
             <Link to="/welcome">Connect with us</Link>
             <Link to="/our-story">Our Story</Link>
             <Link to="/tray">My Jewellery Tray</Link>

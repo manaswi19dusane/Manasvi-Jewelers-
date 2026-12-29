@@ -127,7 +127,7 @@ export function Welcome({ onEnter }: { onEnter: (visitor: Customer | null) => vo
           <p className="welcome-opening">Grand opening · {shop.opening}</p>
           {contactServiceEnabled
             ? <ContactForm welcome finish={visitor => { onEnter(visitor); navigate('/home') }} />
-            : <button className="welcome-continue" onClick={() => navigate('/home')}>Explore the showroom <ArrowRight size={19} /></button>}
+            : <button className="welcome-continue" onClick={() => navigate('/home')}>Explore the shop <ArrowRight size={19} /></button>}
         </div>
       </section>
     </main>

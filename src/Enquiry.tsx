@@ -48,7 +48,7 @@ export function EnquiryForm({ item, subject: initial }: { item?: Design, subject
       ) : (
         <label>Interested in
           <select value={selection} onChange={e => setSelection(e.target.value)}>
-            {['Custom jewellery', ...categories, 'General information', 'Showroom visit'].map(option => <option key={option}>{option}</option>)}
+            {['Custom jewellery', ...categories, 'General information', 'Shop visit'].map(option => <option key={option}>{option}</option>)}
           </select>
         </label>
       )}

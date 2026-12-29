@@ -122,7 +122,7 @@ export default function Home() {
       <div>
         <p data-line="" className="eyebrow">Custom Design Studio</p>
         <h2 data-line="">A piece of your own</h2>
-        <p data-line="">Bring a sketch or a photograph. Mark the details you want to change and prepare a personal design brief for the showroom.</p>
+        <p data-line="">Bring a sketch or a photograph. Mark the details you want to change and prepare a personal design brief for the shop.</p>
         <Link to="/studio" className="button">Enter the Studio <ArrowRight size={18} /></Link>
       </div>
     </section>

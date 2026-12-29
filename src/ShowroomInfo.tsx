@@ -11,9 +11,9 @@ export function ShowroomInfo({ standalone = false }: { standalone?: boolean }) {
   return <section className="visit featured text-center">
     <div className="shell">
       <CalendarDays className="mx-auto mb-4 text-gold" size={30}/>
-      <Title className="page-title">Visit Our Showroom</Title>
+      <Title className="page-title">Visit Our Shop</Title>
       <p className="mb-5 mt-3 font-display text-2xl">Grand opening · {shop.opening}</p>
-      <p>{shop.address || 'Enquire with us for the showroom location and visiting hours.'}</p>
+      <p>{shop.address || 'Contact us for the shop address and opening hours.'}</p>
       {shop.phone && <p>{shop.phone}</p>}
       {shop.hours && <p>{shop.hours}</p>}
       {shop.mapUrl && <a href={shop.mapUrl} className="underline">Directions</a>}
@@ -21,7 +21,7 @@ export function ShowroomInfo({ standalone = false }: { standalone?: boolean }) {
         <button className="button" onClick={() => setOpen(true)}><MessageCircle size={18}/>Enquire about a visit</button>
         <Link className="tool" to="/our-story">Our story</Link>
       </div>
-      {open && <EnquiryDialog close={() => setOpen(false)} subject="Showroom visit" />}
+      {open && <EnquiryDialog close={() => setOpen(false)} subject="Shop visit" />}
     </div>
   </section>
 }

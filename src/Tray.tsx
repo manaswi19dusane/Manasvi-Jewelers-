@@ -126,10 +126,10 @@ export function Share({ title, path, items }: { title: string, path: string, ite
           navigator.share({ title, text, url: link }).catch(e => { if (e.name !== 'AbortError') setStatus('Copy the link to share it.') })
         }>Share via…</button>}
         <a className="tool" target="_blank" rel="noreferrer" href={whatsapp('')}><MessageCircle size={18}/>WhatsApp</a>
-        {number && <a className="tool" href={whatsapp(number)} target="_blank" rel="noreferrer">Share with showroom</a>}
+        {number && <a className="tool" href={whatsapp(number)} target="_blank" rel="noreferrer">Share with shop</a>}
       </div>
       <p role="status">{status}</p>
-      {!number && <small>Choose family or the showroom in WhatsApp.</small>}
+      {!number && <small>Choose family or the shop in WhatsApp.</small>}
       {['localhost','127.0.0.1'].includes(location.hostname) && <p className="mt-2 text-sm">Local preview links work only on this device.</p>}
     </Modal>}
   </>
